@@ -16,6 +16,9 @@ const ALL_EXPLAINER_SLUGS = [
   'bode-plots-stability-margins',
   'nyquist-stability-criterion',
   'orbital-mechanics-visualization',
+  'sdof-free-damped-vibration',
+  'forced-vibration-resonance',
+  'two-dof-normal-modes',
 ];
 
 for (const viewport of [
@@ -55,7 +58,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(15 \/ 15 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(18 \/ 18 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

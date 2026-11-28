@@ -27,6 +27,12 @@ const BENCHMARKS = [
     invariants:
       'Vis-viva specific mechanical energy conservation, angular momentum conservation h = r × v, and Kepler solver convergence across elliptic and hyperbolic conics.',
   },
+  {
+    domain: 'Mechanical Vibrations',
+    sources: 'Singiresu S. Rao, Mechanical Vibrations',
+    invariants:
+      'Undamped total energy conservation, TR(√2, ζ) = 1 transmissibility pivot, exact symmetric 2-DOF eigenvalues √(k/m) & √(3k/m), and TMD anti-resonance notch.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -107,6 +113,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/orbital/twoBody.ts',
     domainRange: 'Earth/Moon/Mars, Δv ∈ [−2000, +4500] m/s',
     invariant: 'ISS ~7.67 km/s, LEO→GEO Hohmann ~3.94 km/s, h conservation',
+  },
+  'sdof-free-damped-vibration': {
+    kernel: 'src/physics/vibrations/sdofVibration.ts',
+    domainRange: 'm ∈ [0.5, 10] kg, k ∈ [10, 200] N/m, c ∈ [0, 45]',
+    invariant: 'Energy conservation at c = 0; monotonic decay for c > 0',
+  },
+  'forced-vibration-resonance': {
+    kernel: 'src/physics/vibrations/sdofVibration.ts',
+    domainRange: 'r ∈ [0.1, 3.0], ζ ∈ [0.03, 1.0]',
+    invariant: 'M(1) = 1/(2ζ), φ(1) = 90°, TR(√2, ζ) = 1.0',
+  },
+  'two-dof-normal-modes': {
+    kernel: 'src/physics/vibrations/twoDofVibration.ts',
+    domainRange: 'm₁,m₂, k₁,kc,k₂ ≥ 0',
+    invariant: 'Exact 2×2 eigenvalues and TMD notch at √((kc+k₂)/m₂)',
   },
 };
 
@@ -221,7 +242,8 @@ export function AboutValidationPage() {
                       style={{ color: 'var(--phys-signal)' }}
                     >
                       <span>
-                        {exp.mvpNumber}. {exp.title}
+                        {exp.mvpNumber ? `${exp.mvpNumber}. ` : ''}
+                        {exp.title}
                       </span>
                       <ExternalLink className="h-3 w-3" />
                     </Link>

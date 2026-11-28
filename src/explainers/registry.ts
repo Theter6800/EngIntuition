@@ -76,6 +76,21 @@ const NyquistExplainer = lazy(() =>
     default: m.NyquistExplainer,
   })),
 );
+const SdofFreeVibrationExplainer = lazy(() =>
+  import('./vibrations/SdofFreeVibrationExplainer').then((m) => ({
+    default: m.SdofFreeVibrationExplainer,
+  })),
+);
+const ForcedResonanceExplainer = lazy(() =>
+  import('./vibrations/ForcedResonanceExplainer').then((m) => ({
+    default: m.ForcedResonanceExplainer,
+  })),
+);
+const TwoDofModesExplainer = lazy(() =>
+  import('./vibrations/TwoDofModesExplainer').then((m) => ({
+    default: m.TwoDofModesExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -106,7 +121,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Free & forced SDOF/MDOF oscillators, resonance, mode shapes, frequency response, and vibration isolation.',
     accentColorVar: 'var(--phys-signal)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'fluid-mechanics',
@@ -433,6 +448,51 @@ export const EXPLAINERS: ExplainerMeta[] = [
     ],
     tags: ['vis-viva', 'Kepler', 'Hohmann transfer', 'escape trajectory'],
     component: OrbitalMechanicsExplainer,
+  },
+  {
+    slug: 'sdof-free-damped-vibration',
+    subjectId: 'mechanical-vibrations',
+    title: 'Free & Damped SDOF Vibration',
+    tagline:
+      'Watch kinetic and potential energy spiral in phase space across undamped, underdamped, and critical regimes.',
+    status: 'live',
+    plannedPhase: 7,
+    difficulty: 'foundational',
+    keyEquations: [
+      'm\\ddot{x} + c\\dot{x} + kx = 0',
+      '\\omega_n = \\sqrt{\\frac{k}{m}}, \\quad \\zeta = \\frac{c}{2\\sqrt{km}}',
+    ],
+    tags: ['phase portrait', 'damping', 'log decrement', 'SDOF'],
+    component: SdofFreeVibrationExplainer,
+  },
+  {
+    slug: 'forced-vibration-resonance',
+    subjectId: 'mechanical-vibrations',
+    title: 'Forced Harmonic Vibration & Resonance',
+    tagline:
+      'Sweep forcing frequency across resonance and watch phase lag flip from 0° to 90° quadrature to 180° isolation.',
+    status: 'live',
+    plannedPhase: 7,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'M = \\frac{1}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}',
+      'T_R = \\frac{\\sqrt{1 + (2\\zeta r)^2}}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}',
+    ],
+    tags: ['resonance', 'phasors', 'transmissibility', 'isolation'],
+    component: ForcedResonanceExplainer,
+  },
+  {
+    slug: 'two-dof-normal-modes',
+    subjectId: 'mechanical-vibrations',
+    title: '2-DOF Coupled Oscillators & Normal Modes',
+    tagline:
+      'Explore symmetric/antisymmetric mode shapes, energy beating, and Tuned Mass Damper anti-resonance.',
+    status: 'live',
+    plannedPhase: 7,
+    difficulty: 'advanced',
+    keyEquations: ['(K - \\omega^2 M)\\phi = \\mathbf{0}'],
+    tags: ['mode shapes', 'eigenvalues', 'beating', 'tuned mass damper'],
+    component: TwoDofModesExplainer,
   },
 ];
 
