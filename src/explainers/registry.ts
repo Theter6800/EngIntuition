@@ -121,6 +121,21 @@ const OdeStabilityExplainer = lazy(() =>
     default: m.OdeStabilityExplainer,
   })),
 );
+const BoundaryLayerExplainer = lazy(() =>
+  import('./fluids/BoundaryLayerExplainer').then((m) => ({
+    default: m.BoundaryLayerExplainer,
+  })),
+);
+const PipeFlowMoodyExplainer = lazy(() =>
+  import('./fluids/PipeFlowMoodyExplainer').then((m) => ({
+    default: m.PipeFlowMoodyExplainer,
+  })),
+);
+const VenturiLossExplainer = lazy(() =>
+  import('./fluids/VenturiLossExplainer').then((m) => ({
+    default: m.VenturiLossExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -161,7 +176,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Boundary layers, Reynolds transport, Bernoulli vs. Navier–Stokes, pipe losses, and vorticity dynamics.',
     accentColorVar: 'var(--phys-signal)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'aerodynamics',
@@ -607,6 +622,50 @@ export const EXPLAINERS: ExplainerMeta[] = [
     keyEquations: ['R_{\\text{Euler}}(z) = 1 + z', '|R(z)| \\le 1'],
     tags: ['Runge-Kutta', 'Euler method', 'numerical stability', 'stiff ODE'],
     component: OdeStabilityExplainer,
+  },
+  {
+    slug: 'boundary-layer-growth',
+    subjectId: 'fluid-mechanics',
+    title: 'Flat-Plate Boundary Layer & Transition',
+    tagline:
+      'Watch Blasius laminar shear transition into a fuller, thicker turbulent boundary layer with jumping skin friction.',
+    status: 'live',
+    plannedPhase: 10,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\delta_{\\text{lam}} = \\frac{5.0x}{\\sqrt{Re_x}}',
+      '\\delta_{\\text{turb}} \\approx \\frac{0.37x}{Re_x^{1/5}}',
+    ],
+    tags: ['Blasius', 'boundary layer', 'transition', 'skin friction'],
+    component: BoundaryLayerExplainer,
+  },
+  {
+    slug: 'pipe-flow-moody',
+    subjectId: 'fluid-mechanics',
+    title: 'Pipe Flow, Reynolds Regime & Moody Chart',
+    tagline:
+      'Compare parabolic laminar profiles with turbulent plug profiles and locate Darcy friction factor f on the Moody chart.',
+    status: 'live',
+    plannedPhase: 10,
+    difficulty: 'intermediate',
+    keyEquations: ['h_f = f\\frac{L}{D}\\frac{V^2}{2g}', 'f_{\\text{lam}} = \\frac{64}{Re_D}'],
+    tags: ['Moody chart', 'Colebrook-White', 'Reynolds number', 'head loss'],
+    component: PipeFlowMoodyExplainer,
+  },
+  {
+    slug: 'bernoulli-venturi-loss',
+    subjectId: 'fluid-mechanics',
+    title: 'Bernoulli Venturi Tube & Viscous Head-Loss',
+    tagline:
+      'Trade static pressure for velocity through a constriction—and expose diffuser losses and throat cavitation.',
+    status: 'live',
+    plannedPhase: 10,
+    difficulty: 'foundational',
+    keyEquations: [
+      'P_1 + \\frac{1}{2}\\rho V_1^2 = P_2 + \\frac{1}{2}\\rho V_2^2 + \\Delta P_{\\text{loss}}',
+    ],
+    tags: ['Bernoulli', 'Venturi', 'cavitation', 'head loss'],
+    component: VenturiLossExplainer,
   },
 ];
 

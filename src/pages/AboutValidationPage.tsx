@@ -45,6 +45,12 @@ const BENCHMARKS = [
     invariants:
       'Av = λv eigenpair verification, trace/determinant sum-product identities, ~8.95% Wilbraham–Gibbs overshoot, and Dahlquist Euler/RK4 stability boundaries.',
   },
+  {
+    domain: 'Fluid Mechanics',
+    sources: 'Frank M. White, Fluid Mechanics',
+    invariants:
+      'Blasius 5x/√Re_x thickness, Poiseuille f = 64/Re, Colebrook–White turbulent friction, Bernoulli pressure drop, and water cavitation vapor-pressure check.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -170,6 +176,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/math/odeStability.ts',
     domainRange: 'λ, ω ∈ [0.5, 5], Δt ∈ [0.05, 1.6] s',
     invariant: 'Euler λΔt ≤ 2 vs RK4 |R(z)| ≤ 1 stability regions',
+  },
+  'boundary-layer-growth': {
+    kernel: 'src/physics/fluids/boundaryLayer.ts',
+    domainRange: 'Air/Water/Oil, U∞ ∈ [0.5, 40] m/s',
+    invariant: 'Blasius 5x/√Re_x vs turbulent x/Re_x^0.2 jump',
+  },
+  'pipe-flow-moody': {
+    kernel: 'src/physics/fluids/pipeFlow.ts',
+    domainRange: 'Re ∈ [500, 10⁷], ε/D ∈ [0, 0.02]',
+    invariant: 'Exact f = 64/Re laminar & Colebrook–White smooth/rough',
+  },
+  'bernoulli-venturi-loss': {
+    kernel: 'src/physics/fluids/venturi.ts',
+    domainRange: 'D₁, D₂, V₁, P₁, diffuser loss K_L',
+    invariant: 'A₁V₁ = A₂V₂, Bernoulli ΔP, and water cavitation P ≤ 2.34 kPa',
   },
 };
 

@@ -25,6 +25,9 @@ const ALL_EXPLAINER_SLUGS = [
   'eigenvalues-eigenvectors-2d',
   'fourier-series-decomposition',
   'numerical-ode-stability',
+  'boundary-layer-growth',
+  'pipe-flow-moody',
+  'bernoulli-venturi-loss',
 ];
 
 for (const viewport of [
@@ -64,7 +67,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(24 \/ 24 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(27 \/ 27 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
