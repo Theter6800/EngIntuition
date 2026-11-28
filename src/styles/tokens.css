@@ -1,0 +1,45 @@
+:root,
+[data-theme='light'] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Semantic physics palette (colorblind-safe) */
+  --phys-signal: #0284c7;
+  --phys-shock: #d97706;
+  --phys-critical: #dc2626;
+  --phys-expansion: #059669;
+  --phys-theory: #7c3aed;
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  color-scheme: light;
+}
+
+.dark,
+[data-theme='dark'] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-elevated: #1e293b;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Semantic physics palette (cockpit dark) */
+  --phys-signal: #38bdf8;
+  --phys-shock: #f59e0b;
+  --phys-critical: #f87171;
+  --phys-expansion: #34d399;
+  --phys-theory: #a78bfa;
+
+  --grid-line: rgba(148, 163, 184, 0.06);
+  color-scheme: dark;
+}

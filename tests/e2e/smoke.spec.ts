@@ -1,0 +1,88 @@
+import { expect, test } from '@playwright/test';
+
+const ALL_EXPLAINER_SLUGS = [
+  'mach-number-flow-regimes',
+  'speed-of-sound-temperature',
+  'stagnation-temperature-pressure',
+  'normal-shock-wave',
+  'oblique-shock-visualization',
+  'prandtl-meyer-expansion-fan',
+  'choked-flow-mass-flow-rate',
+  'area-mach-relationship',
+  'convergent-divergent-nozzle',
+  'rocket-thrust-specific-impulse',
+  'second-order-system-response',
+  'pid-controller-behavior',
+  'bode-plots-stability-margins',
+  'nyquist-stability-criterion',
+  'orbital-mechanics-visualization',
+];
+
+for (const viewport of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test.describe(`EngIntuition smoke (${viewport.name})`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height } });
+
+    test('core routes, search, and theme toggle render without errors', async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(msg.text());
+      });
+
+      await page.goto('/#/');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('See the equations move');
+
+      // Theme toggle works
+      const beforeDark = await page.evaluate(() =>
+        document.documentElement.classList.contains('dark'),
+      );
+      await page.getByRole('button', { name: /Switch to .* mode/i }).click();
+      const afterDark = await page.evaluate(() =>
+        document.documentElement.classList.contains('dark'),
+      );
+      expect(afterDark).not.toBe(beforeDark);
+
+      await page.goto('/#/catalog');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Subjects & Visualizers');
+      await page.getByPlaceholder(/Search shocks/i).fill('nozzle');
+      await expect(page.getByText('Convergent–Divergent Nozzle Expansion')).toBeVisible();
+
+      await page.goto('/#/validation');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(
+        'Mathematical & Physics Validation',
+      );
+      await expect(
+        page.getByRole('heading', { name: /MVP Verification Matrix \(15 \/ 15 Live\)/i }),
+      ).toBeVisible();
+
+      expect(errors).toEqual([]);
+    });
+
+    test('all 15 MVP explainers render active visualizations with zero console errors', async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(msg.text());
+      });
+
+      for (const slug of ALL_EXPLAINER_SLUGS) {
+        await page.goto(`/#/explainer/${slug}`);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+        // Every explainer must render at least one non-empty SVG or Canvas stage
+        const vizCount = await page.locator('main svg, main canvas').count();
+        expect(vizCount, `Expected viz elements on ${slug}`).toBeGreaterThan(0);
+
+        // Knowledge tabs present
+        await expect(page.getByRole('tab', { name: /Practice Check/i })).toBeVisible();
+      }
+
+      expect(errors).toEqual([]);
+    });
+  });
+}

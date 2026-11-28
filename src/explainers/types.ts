@@ -1,0 +1,43 @@
+import type { ComponentType, LazyExoticComponent } from 'react';
+
+export type SubjectId =
+  | 'engineering-math'
+  | 'structural-mechanics'
+  | 'mechanical-vibrations'
+  | 'fluid-mechanics'
+  | 'aerodynamics'
+  | 'compressible-flow'
+  | 'control-systems'
+  | 'flight-mechanics'
+  | 'rocket-propulsion'
+  | 'orbital-mechanics'
+  | 'thermodynamics'
+  | 'robotics-systems';
+
+export type ExplainerStatus = 'live' | 'planned';
+
+export type DifficultyLevel = 'foundational' | 'intermediate' | 'advanced';
+
+export interface SubjectMeta {
+  id: SubjectId;
+  order: number;
+  title: string;
+  shortTitle: string;
+  description: string;
+  accentColorVar: string;
+  hasMvpExplainers: boolean;
+}
+
+export interface ExplainerMeta {
+  slug: string;
+  mvpNumber?: number;
+  subjectId: SubjectId;
+  title: string;
+  tagline: string;
+  status: ExplainerStatus;
+  plannedPhase: number;
+  difficulty: DifficultyLevel;
+  keyEquations: string[];
+  tags: string[];
+  component?: LazyExoticComponent<ComponentType>;
+}

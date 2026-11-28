@@ -1,0 +1,26 @@
+name: Report a Physics or Math Discrepancy
+description: Flag an equation error, unit mismatch, sign convention bug, or edge-case crash in a physics kernel.
+title: '[Physics Bug]: '
+labels: ['physics-bug']
+body:
+  - type: input
+    id: explainer
+    attributes:
+      label: Explainer Slug or Physics Module
+      placeholder: e.g., oblique-shock-visualization / src/physics/compressible/obliqueShock.ts
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Exact Parameter Values & Shareable URL
+      description: Paste the shareable URL or parameter values causing the discrepancy.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Analytical / Textbook Value
+      description: Cite textbook/table source (e.g., Anderson, NACA 1135, Ogata, Sutton) and expected result.
+    validations:
+      required: true

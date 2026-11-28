@@ -1,0 +1,38 @@
+name: Propose a New Explainer
+description: Suggest or claim an interactive visualizer for any of EngIntuition's 12 engineering disciplines.
+title: '[Explainer]: '
+labels: ['new-explainer']
+body:
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject Discipline
+      options:
+        - Engineering Mathematics
+        - Structural Mechanics & Strength of Materials
+        - Mechanical Vibrations
+        - Fluid Mechanics
+        - Aerodynamics
+        - Compressible Flow & Gas Dynamics
+        - Control Systems
+        - Flight Mechanics
+        - Rocket Propulsion
+        - Orbital Mechanics
+        - Thermodynamics
+        - Robotics & Engineering Systems
+    validations:
+      required: true
+  - type: textarea
+    id: intuition
+    attributes:
+      label: Core Physical Intuition Goal
+      description: What conceptual "aha!" moment should this visualizer give students?
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Proposed Sliders, Visualizations & Equations
+      description: List key input parameters, SVG/Canvas/3D view, and canonical textbook references.
+    validations:
+      required: true

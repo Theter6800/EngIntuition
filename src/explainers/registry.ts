@@ -1,0 +1,449 @@
+import { lazy } from 'react';
+import type { ExplainerMeta, SubjectId, SubjectMeta } from './types';
+
+const MachFlowRegimesExplainer = lazy(() =>
+  import('./compressible/MachFlowRegimesExplainer').then((m) => ({
+    default: m.MachFlowRegimesExplainer,
+  })),
+);
+const SpeedOfSoundExplainer = lazy(() =>
+  import('./compressible/SpeedOfSoundExplainer').then((m) => ({
+    default: m.SpeedOfSoundExplainer,
+  })),
+);
+const StagnationPropertiesExplainer = lazy(() =>
+  import('./compressible/StagnationPropertiesExplainer').then((m) => ({
+    default: m.StagnationPropertiesExplainer,
+  })),
+);
+const NormalShockExplainer = lazy(() =>
+  import('./compressible/NormalShockExplainer').then((m) => ({
+    default: m.NormalShockExplainer,
+  })),
+);
+const ObliqueShockExplainer = lazy(() =>
+  import('./compressible/ObliqueShockExplainer').then((m) => ({
+    default: m.ObliqueShockExplainer,
+  })),
+);
+const PrandtlMeyerExplainer = lazy(() =>
+  import('./compressible/PrandtlMeyerExplainer').then((m) => ({
+    default: m.PrandtlMeyerExplainer,
+  })),
+);
+const ChokedFlowExplainer = lazy(() =>
+  import('./compressible/ChokedFlowExplainer').then((m) => ({
+    default: m.ChokedFlowExplainer,
+  })),
+);
+const AreaMachExplainer = lazy(() =>
+  import('./compressible/AreaMachExplainer').then((m) => ({
+    default: m.AreaMachExplainer,
+  })),
+);
+const CdNozzleExplainer = lazy(() =>
+  import('./compressible/CdNozzleExplainer').then((m) => ({
+    default: m.CdNozzleExplainer,
+  })),
+);
+const RocketThrustExplainer = lazy(() =>
+  import('./propulsion/RocketThrustExplainer').then((m) => ({
+    default: m.RocketThrustExplainer,
+  })),
+);
+const OrbitalMechanicsExplainer = lazy(() =>
+  import('./orbital/OrbitalMechanicsExplainer').then((m) => ({
+    default: m.OrbitalMechanicsExplainer,
+  })),
+);
+const SecondOrderExplainer = lazy(() =>
+  import('./controls/SecondOrderExplainer').then((m) => ({
+    default: m.SecondOrderExplainer,
+  })),
+);
+const PidControllerExplainer = lazy(() =>
+  import('./controls/PidControllerExplainer').then((m) => ({
+    default: m.PidControllerExplainer,
+  })),
+);
+const BodePlotExplainer = lazy(() =>
+  import('./controls/BodePlotExplainer').then((m) => ({
+    default: m.BodePlotExplainer,
+  })),
+);
+const NyquistExplainer = lazy(() =>
+  import('./controls/NyquistExplainer').then((m) => ({
+    default: m.NyquistExplainer,
+  })),
+);
+
+export const SUBJECTS: SubjectMeta[] = [
+  {
+    id: 'engineering-math',
+    order: 1,
+    title: 'Engineering Mathematics',
+    shortTitle: 'Eng. Math',
+    description:
+      'Linear algebra, eigenvalues, Laplace & Fourier transforms, differential equations, and numerical methods.',
+    accentColorVar: 'var(--phys-theory)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'structural-mechanics',
+    order: 2,
+    title: 'Structural Mechanics & Strength of Materials',
+    shortTitle: 'Structures',
+    description:
+      'Mohr’s circle, beam bending, torsion, buckling instabilities, and composite laminate stress intuition.',
+    accentColorVar: 'var(--phys-shock)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'mechanical-vibrations',
+    order: 3,
+    title: 'Mechanical Vibrations',
+    shortTitle: 'Vibrations',
+    description:
+      'Free & forced SDOF/MDOF oscillators, resonance, mode shapes, frequency response, and vibration isolation.',
+    accentColorVar: 'var(--phys-signal)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'fluid-mechanics',
+    order: 4,
+    title: 'Fluid Mechanics',
+    shortTitle: 'Fluids',
+    description:
+      'Boundary layers, Reynolds transport, Bernoulli vs. Navier–Stokes, pipe losses, and vorticity dynamics.',
+    accentColorVar: 'var(--phys-signal)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'aerodynamics',
+    order: 5,
+    title: 'Aerodynamics',
+    shortTitle: 'Aerodynamics',
+    description:
+      'Thin airfoil theory, circulation & Kutta condition, induced drag, lifting-line, and sweep effects.',
+    accentColorVar: 'var(--phys-expansion)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'compressible-flow',
+    order: 6,
+    title: 'Compressible Flow & Gas Dynamics',
+    shortTitle: 'Compressible Flow',
+    description:
+      'Mach waves, isentropic stagnation, normal & oblique shocks, Prandtl–Meyer fans, and CD nozzle regimes.',
+    accentColorVar: 'var(--phys-shock)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'control-systems',
+    order: 7,
+    title: 'Control Systems',
+    shortTitle: 'Controls',
+    description:
+      'Pole-zero geometry, second-order damping, PID tuning & anti-windup, Bode margins, and Nyquist stability.',
+    accentColorVar: 'var(--phys-signal)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'flight-mechanics',
+    order: 8,
+    title: 'Flight Mechanics',
+    shortTitle: 'Flight Mech.',
+    description:
+      'Longitudinal static stability, phugoid & short-period modes, V-n diagrams, and turn performance.',
+    accentColorVar: 'var(--phys-expansion)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'rocket-propulsion',
+    order: 9,
+    title: 'Rocket Propulsion',
+    shortTitle: 'Propulsion',
+    description:
+      'Nozzle thrust equations, specific impulse, characteristic velocity, altitude compensation, and staging.',
+    accentColorVar: 'var(--phys-critical)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'orbital-mechanics',
+    order: 10,
+    title: 'Orbital Mechanics',
+    shortTitle: 'Orbital Mech.',
+    description:
+      'Two-body Keplerian trajectories, vis-viva energy, Hohmann transfers, plane changes, and escape burns.',
+    accentColorVar: 'var(--phys-theory)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'thermodynamics',
+    order: 11,
+    title: 'Thermodynamics',
+    shortTitle: 'Thermo',
+    description:
+      'Carnot, Brayton & Rankine cycles, entropy generation, T-s diagrams, and exergy destruction.',
+    accentColorVar: 'var(--phys-shock)',
+    hasMvpExplainers: false,
+  },
+  {
+    id: 'robotics-systems',
+    order: 12,
+    title: 'Robotics & Engineering Systems',
+    shortTitle: 'Robotics',
+    description:
+      'Forward/inverse kinematics, Jacobians, state estimation (Kalman filters), and trajectory planning.',
+    accentColorVar: 'var(--phys-expansion)',
+    hasMvpExplainers: false,
+  },
+];
+
+export const EXPLAINERS: ExplainerMeta[] = [
+  {
+    slug: 'mach-number-flow-regimes',
+    mvpNumber: 1,
+    subjectId: 'compressible-flow',
+    title: 'Mach Number & Flow Regimes',
+    tagline:
+      'Watch acoustic wavefronts compress into a Mach cone as a moving body breaks the sound barrier.',
+    status: 'live',
+    plannedPhase: 2,
+    difficulty: 'foundational',
+    keyEquations: ['M = \\frac{V}{a}', '\\sin\\mu = \\frac{1}{M}'],
+    tags: ['Mach cone', 'transonic', 'supersonic', 'acoustic waves'],
+    component: MachFlowRegimesExplainer,
+  },
+  {
+    slug: 'speed-of-sound-temperature',
+    mvpNumber: 2,
+    subjectId: 'compressible-flow',
+    title: 'Speed of Sound vs. Temperature',
+    tagline:
+      'Explore why acoustic speed in an ideal gas depends on temperature and molecular weight, not pressure.',
+    status: 'live',
+    plannedPhase: 2,
+    difficulty: 'foundational',
+    keyEquations: ['a = \\sqrt{\\gamma R T}'],
+    tags: ['ideal gas', 'altitude', 'acoustics', 'thermodynamics'],
+    component: SpeedOfSoundExplainer,
+  },
+  {
+    slug: 'stagnation-temperature-pressure',
+    mvpNumber: 3,
+    subjectId: 'compressible-flow',
+    title: 'Stagnation Temperature & Pressure',
+    tagline:
+      'Compare exact compressible deceleration with the incompressible Pitot approximation across Mach regimes.',
+    status: 'live',
+    plannedPhase: 2,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\frac{T_0}{T} = 1 + \\frac{\\gamma - 1}{2}M^2',
+      '\\frac{P_0}{P} = \\left(1 + \\frac{\\gamma - 1}{2}M^2\\right)^{\\frac{\\gamma}{\\gamma-1}}',
+    ],
+    tags: ['isentropic', 'Pitot tube', 'total pressure', 'compressibility error'],
+    component: StagnationPropertiesExplainer,
+  },
+  {
+    slug: 'normal-shock-wave',
+    mvpNumber: 4,
+    subjectId: 'compressible-flow',
+    title: 'Normal Shock Wave Calculator',
+    tagline:
+      'Visualize instantaneous Rankine–Hugoniot jumps in pressure, density, temperature, and entropy loss.',
+    status: 'live',
+    plannedPhase: 2,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'M_2^2 = \\frac{1 + \\frac{\\gamma-1}{2}M_1^2}{\\gamma M_1^2 - \\frac{\\gamma-1}{2}}',
+      '\\Delta s = c_p\\ln\\frac{T_2}{T_1} - R\\ln\\frac{P_2}{P_1} \\ge 0',
+    ],
+    tags: ['Rankine-Hugoniot', 'entropy', 'total pressure loss', 'Rayleigh Pitot'],
+    component: NormalShockExplainer,
+  },
+  {
+    slug: 'oblique-shock-visualization',
+    mvpNumber: 5,
+    subjectId: 'compressible-flow',
+    title: 'Oblique Shock Visualization',
+    tagline:
+      'Manipulate wedge deflection and Mach number on a live θ-β-M polar from weak shock to bow detachment.',
+    status: 'live',
+    plannedPhase: 3,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\tan\\theta = 2\\cot\\beta \\frac{M_1^2\\sin^2\\beta - 1}{M_1^2(\\gamma + \\cos 2\\beta) + 2}',
+    ],
+    tags: ['theta-beta-M', 'weak shock', 'strong shock', 'detachment'],
+    component: ObliqueShockExplainer,
+  },
+  {
+    slug: 'prandtl-meyer-expansion-fan',
+    mvpNumber: 6,
+    subjectId: 'compressible-flow',
+    title: 'Prandtl–Meyer Expansion Fan',
+    tagline:
+      'See how supersonic flow accelerates smoothly and isentropically around a convex corner through Mach rays.',
+    status: 'live',
+    plannedPhase: 3,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\nu(M) = \\sqrt{\\frac{\\gamma+1}{\\gamma-1}}\\arctan\\sqrt{\\frac{\\gamma-1}{\\gamma+1}(M^2-1)} - \\arctan\\sqrt{M^2-1}',
+    ],
+    tags: ['expansion fan', 'Mach waves', 'isentropic turning'],
+    component: PrandtlMeyerExplainer,
+  },
+  {
+    slug: 'choked-flow-mass-flow-rate',
+    mvpNumber: 7,
+    subjectId: 'compressible-flow',
+    title: 'Choked Flow & Mass Flow Rate',
+    tagline:
+      'Drop back pressure and discover why mass flow saturates once the throat reaches sonic velocity.',
+    status: 'live',
+    plannedPhase: 3,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\dot{m}_{\\max} = \\frac{P_0 A^*}{\\sqrt{T_0}}\\sqrt{\\frac{\\gamma}{R}}\\left(\\frac{2}{\\gamma+1}\\right)^{\\frac{\\gamma+1}{2(\\gamma-1)}}',
+    ],
+    tags: ['sonic throat', 'choking', 'critical pressure ratio'],
+    component: ChokedFlowExplainer,
+  },
+  {
+    slug: 'area-mach-relationship',
+    mvpNumber: 8,
+    subjectId: 'compressible-flow',
+    title: 'Area–Mach Number Relationship',
+    tagline:
+      'Understand why every nozzle area ratio A/A* admits both a subsonic and a supersonic Mach branch.',
+    status: 'live',
+    plannedPhase: 3,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\left(\\frac{A}{A^*}\\right)^2 = \\frac{1}{M^2}\\left[\\frac{2}{\\gamma+1}\\left(1 + \\frac{\\gamma-1}{2}M^2\\right)\\right]^{\\frac{\\gamma+1}{\\gamma-1}}',
+    ],
+    tags: ['de Laval', 'dual branch', 'quasi-1D flow'],
+    component: AreaMachExplainer,
+  },
+  {
+    slug: 'convergent-divergent-nozzle',
+    mvpNumber: 9,
+    subjectId: 'compressible-flow',
+    title: 'Convergent–Divergent Nozzle Expansion',
+    tagline:
+      'Sweep back pressure through subsonic venturi, internal normal shock, overexpanded, design, and underexpanded plumes.',
+    status: 'live',
+    plannedPhase: 3,
+    difficulty: 'advanced',
+    keyEquations: ['\\frac{dA}{A} = (M^2 - 1)\\frac{dV}{V}'],
+    tags: ['de Laval nozzle', 'shock diamonds', 'back pressure', 'overexpanded'],
+    component: CdNozzleExplainer,
+  },
+  {
+    slug: 'rocket-thrust-specific-impulse',
+    mvpNumber: 10,
+    subjectId: 'rocket-propulsion',
+    title: 'Rocket Thrust & Specific Impulse',
+    tagline:
+      'Balance momentum thrust and pressure thrust from sea level to vacuum across expansion ratios.',
+    status: 'live',
+    plannedPhase: 4,
+    difficulty: 'intermediate',
+    keyEquations: ['F = \\dot{m}V_e + (P_e - P_a)A_e', 'I_{sp} = \\frac{F}{\\dot{m}g_0}'],
+    tags: ['Isp', 'thrust coefficient', 'c-star', 'altitude compensation'],
+    component: RocketThrustExplainer,
+  },
+  {
+    slug: 'second-order-system-response',
+    mvpNumber: 11,
+    subjectId: 'control-systems',
+    title: 'Second-Order System Response & Damping',
+    tagline:
+      'Drag poles directly in the s-plane and watch damping ratio reshape overshoot and physical spring motion.',
+    status: 'live',
+    plannedPhase: 5,
+    difficulty: 'foundational',
+    keyEquations: [
+      'G(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}',
+      'M_p = e^{-\\pi\\zeta / \\sqrt{1 - \\zeta^2}}',
+    ],
+    tags: ['s-plane', 'damping ratio', 'natural frequency', 'step response'],
+    component: SecondOrderExplainer,
+  },
+  {
+    slug: 'pid-controller-behavior',
+    mvpNumber: 12,
+    subjectId: 'control-systems',
+    title: 'PID Controller Behavior',
+    tagline:
+      'Tune P, I, and D gains live—then break the ideal assumption with actuator saturation and integral windup.',
+    status: 'live',
+    plannedPhase: 5,
+    difficulty: 'intermediate',
+    keyEquations: ['u(t) = K_p e(t) + K_i \\int_0^t e(\\tau)\\,d\\tau + K_d \\frac{de}{dt}'],
+    tags: ['PID', 'anti-windup', 'saturation', 'disturbance rejection'],
+    component: PidControllerExplainer,
+  },
+  {
+    slug: 'bode-plots-stability-margins',
+    mvpNumber: 13,
+    subjectId: 'control-systems',
+    title: 'Bode Plots & Stability Margins',
+    tagline:
+      'Place poles, zeros, and pure time delays to see gain and phase margins shrink toward instability.',
+    status: 'live',
+    plannedPhase: 5,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\text{GM} = \\frac{1}{|L(j\\omega_{pc})|}',
+      '\\text{PM} = 180^\\circ + \\angle L(j\\omega_{gc})',
+    ],
+    tags: ['frequency response', 'gain margin', 'phase margin', 'time delay'],
+    component: BodePlotExplainer,
+  },
+  {
+    slug: 'nyquist-stability-criterion',
+    mvpNumber: 14,
+    subjectId: 'control-systems',
+    title: 'Nyquist Stability Criterion',
+    tagline:
+      'Trace the s-plane D-contour into the G(s)-plane and verify closed-loop stability via Z = N + P.',
+    status: 'live',
+    plannedPhase: 5,
+    difficulty: 'advanced',
+    keyEquations: ['Z = N + P'],
+    tags: ['Cauchy argument principle', 'encirclements', 'RHP poles'],
+    component: NyquistExplainer,
+  },
+  {
+    slug: 'orbital-mechanics-visualization',
+    mvpNumber: 15,
+    subjectId: 'orbital-mechanics',
+    title: 'Orbital Mechanics Visualization',
+    tagline:
+      'Fire prograde or retrograde Δv burns at periapsis and watch Keplerian conics morph in 2D and 3D.',
+    status: 'live',
+    plannedPhase: 4,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'v^2 = \\mu\\left(\\frac{2}{r} - \\frac{1}{a}\\right)',
+      'r(\\nu) = \\frac{a(1 - e^2)}{1 + e\\cos\\nu}',
+    ],
+    tags: ['vis-viva', 'Kepler', 'Hohmann transfer', 'escape trajectory'],
+    component: OrbitalMechanicsExplainer,
+  },
+];
+
+export function getSubjectById(id: SubjectId): SubjectMeta | undefined {
+  return SUBJECTS.find((subject) => subject.id === id);
+}
+
+export function getExplainerBySlug(slug: string): ExplainerMeta | undefined {
+  return EXPLAINERS.find((explainer) => explainer.slug === slug);
+}
+
+export function getExplainersBySubject(subjectId: SubjectId): ExplainerMeta[] {
+  return EXPLAINERS.filter((explainer) => explainer.subjectId === subjectId);
+}

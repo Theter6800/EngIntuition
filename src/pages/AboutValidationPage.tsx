@@ -1,0 +1,249 @@
+import { BookCheck, CheckCircle2, Code2, ExternalLink, FlaskConical } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { EXPLAINERS, getSubjectById } from '@/explainers/registry';
+
+const BENCHMARKS = [
+  {
+    domain: 'Compressible Flow & Gas Dynamics',
+    sources: 'NACA Report 1135; John D. Anderson, Modern Compressible Flow',
+    invariants:
+      'Entropy jump Δs ≥ 0 across shocks, stagnation temperature conservation T₀₂ = T₀₁, mass-flux continuity, and Area–Mach / θ–β–M / ν(M) Brent root inversion to ≤ 10⁻⁸.',
+  },
+  {
+    domain: 'Control Systems',
+    sources: 'Katsuhiko Ogata, Modern Control Engineering; Åström & Murray',
+    invariants:
+      'Closed-form 2nd-order step metrics (Mp, tp, ts), continuous phase unwrapping, analytical GM/PM crossover verification, and Cauchy Z = N + P encirclement checks.',
+  },
+  {
+    domain: 'Rocket Propulsion',
+    sources: 'George P. Sutton & Oscar Biblarz, Rocket Propulsion Elements',
+    invariants:
+      'Thrust decomposition F = ṁVe + (Pe − Pa)Ae, optimal expansion peak at Pe = Pa, and consistent Isp = F / (ṁ g₀).',
+  },
+  {
+    domain: 'Orbital Mechanics',
+    sources: 'Bate, Mueller & White, Fundamentals of Astrodynamics; Curtis',
+    invariants:
+      'Vis-viva specific mechanical energy conservation, angular momentum conservation h = r × v, and Kepler solver convergence across elliptic and hyperbolic conics.',
+  },
+];
+
+const VERIFICATION_MATRIX: Record<
+  string,
+  { kernel: string; domainRange: string; invariant: string }
+> = {
+  'mach-number-flow-regimes': {
+    kernel: 'src/physics/compressible/gasDynamics.ts',
+    domainRange: 'V ∈ [30, 2200] m/s, T ∈ [180, 400] K',
+    invariant: 'sin(μ) = 1/M for M ≥ 1; null Mach cone for M < 1',
+  },
+  'speed-of-sound-temperature': {
+    kernel: 'src/physics/compressible/gasDynamics.ts',
+    domainRange: 'T ∈ [100, 1500] K, h ∈ [0, 47] km (ISA)',
+    invariant: 'Sea-level air a = 340.29 m/s; pressure invariance at fixed T',
+  },
+  'stagnation-temperature-pressure': {
+    kernel: 'src/physics/compressible/gasDynamics.ts',
+    domainRange: 'M ∈ [0.05, 3.5], γ ∈ [1.2, 1.67]',
+    invariant: 'NACA 1135 T₀/T, P₀/P, and Rayleigh Pitot for M > 1',
+  },
+  'normal-shock-wave': {
+    kernel: 'src/physics/compressible/normalShock.ts',
+    domainRange: 'M₁ ∈ [0.5, 6.0], γ ∈ [1.2, 1.67]',
+    invariant: 'Δs/R > 0, T₀₂ = T₀₁, M₂ < 1 for M₁ > 1; no shock for M₁ ≤ 1',
+  },
+  'oblique-shock-visualization': {
+    kernel: 'src/physics/compressible/obliqueShock.ts',
+    domainRange: 'M₁ ∈ [1.1, 6.0], θ ∈ [0°, 45°]',
+    invariant: 'Weak/strong Brent roots + θ_max bow detachment flag',
+  },
+  'prandtl-meyer-expansion-fan': {
+    kernel: 'src/physics/compressible/prandtlMeyer.ts',
+    domainRange: 'M₁ ∈ [1.0, 4.5], θ ∈ [1°, 45°]',
+    invariant: 'ν(2.0) = 26.38°, ν_max = 130.45° (γ=1.4), P₀₂ = P₀₁',
+  },
+  'choked-flow-mass-flow-rate': {
+    kernel: 'src/physics/compressible/isentropic.ts',
+    domainRange: 'Pb/P₀ ∈ [0, 1], γ ∈ [1.2, 1.67]',
+    invariant: 'Choking threshold P*/P₀ = 0.5283 (γ=1.4); constant ṁ plateau',
+  },
+  'area-mach-relationship': {
+    kernel: 'src/physics/compressible/isentropic.ts',
+    domainRange: 'A/A* ∈ [1.0, 6.0]',
+    invariant: 'Dual subsonic/supersonic inversion within ≤ 1e-8 residual',
+  },
+  'convergent-divergent-nozzle': {
+    kernel: 'src/physics/compressible/cdNozzle.ts',
+    domainRange: 'Ae/At ∈ [1.2, 4.0], Pb/P₀ ∈ [0.02, 1.0]',
+    invariant: '1st/2nd/3rd critical transitions + internal shock placement',
+  },
+  'rocket-thrust-specific-impulse': {
+    kernel: 'src/physics/propulsion/rocketThrust.ts',
+    domainRange: 'ε ∈ [2, 120], h ∈ [0, 100] km',
+    invariant: 'F = ṁVe + (Pe − Pa)Ae; peak CF at Pe = Pa',
+  },
+  'second-order-system-response': {
+    kernel: 'src/physics/controls/secondOrder.ts',
+    domainRange: 'ζ ∈ [0, 2.0], ωn ∈ [0.5, 8.0] rad/s',
+    invariant: 'Ogata closed-form step response, Mp, tp, and ts',
+  },
+  'pid-controller-behavior': {
+    kernel: 'src/physics/controls/pid.ts',
+    domainRange: '4 plant topologies, RK4 dt = 0.01 s',
+    invariant: 'Zero SSE for Ki > 0; anti-windup saturation recovery',
+  },
+  'bode-plots-stability-margins': {
+    kernel: 'src/physics/controls/frequencyResponse.ts',
+    domainRange: 'ω ∈ [0.05, 80] rad/s, Td ∈ [0, 0.5] s',
+    invariant: 'Continuous phase unwrap; ω_pc = √2, K_crit = 6 benchmark',
+  },
+  'nyquist-stability-criterion': {
+    kernel: 'src/physics/controls/nyquist.ts',
+    domainRange: 'Indented D-contour, ε = 0.05 rad/s',
+    invariant: 'Cauchy Z = N + P across stable, unstable, and P > 0 plants',
+  },
+  'orbital-mechanics-visualization': {
+    kernel: 'src/physics/orbital/twoBody.ts',
+    domainRange: 'Earth/Moon/Mars, Δv ∈ [−2000, +4500] m/s',
+    invariant: 'ISS ~7.67 km/s, LEO→GEO Hohmann ~3.94 km/s, h conservation',
+  },
+};
+
+export function AboutValidationPage() {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div
+        className="flex flex-wrap items-end justify-between gap-4 border-b pb-6"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Mathematical &amp; Physics Validation
+          </h1>
+          <p
+            className="mt-2 max-w-3xl text-sm leading-relaxed"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            Every EngIntuition visualizer separates pure numerical physics kernels (
+            <code>src/physics/</code>) from React rendering components so solvers are unit-tested
+            directly against authoritative aerospace and control-theory benchmarks.
+          </p>
+        </div>
+        <Link
+          to="/shell-preview"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors hover:bg-sky-500/10"
+          style={{ borderColor: 'var(--phys-signal)', color: 'var(--phys-signal)' }}
+        >
+          <FlaskConical className="h-3.5 w-3.5" />
+          <span>Explainer Shell Preview</span>
+        </Link>
+      </div>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div
+          className="rounded-xl border p-5"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+        >
+          <Code2 className="mb-2 h-5 w-5" style={{ color: 'var(--phys-signal)' }} />
+          <h2 className="font-semibold">Zero-UI Pure TypeScript Kernels</h2>
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            ESLint enforces zero React or DOM imports inside <code>src/physics/**</code>, keeping
+            every solver deterministic, portable, and fast under Vitest.
+          </p>
+        </div>
+        <div
+          className="rounded-xl border p-5"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+        >
+          <BookCheck className="mb-2 h-5 w-5" style={{ color: 'var(--phys-expansion)' }} />
+          <h2 className="font-semibold">Conservation &amp; Boundary Guards</h2>
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Solvers explicitly guard sonic singularities, shock detachment limits, zero damping, and
+            parabolic/hyperbolic escape transitions without NaN or Infinity failures.
+          </p>
+        </div>
+      </div>
+
+      <h2 className="mt-10 text-xl font-bold">Canonical Reference Benchmarks</h2>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        {BENCHMARKS.map((item) => (
+          <div
+            key={item.domain}
+            className="rounded-xl border p-5"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+          >
+            <div className="flex items-center gap-2 font-semibold">
+              <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--phys-expansion)' }} />
+              <span>{item.domain}</span>
+            </div>
+            <p className="mt-1 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+              Sources: {item.sources}
+            </p>
+            <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              {item.invariants}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="mt-10 text-xl font-bold">
+        MVP Verification Matrix ({EXPLAINERS.filter((e) => e.status === 'live').length} /{' '}
+        {EXPLAINERS.length} Live)
+      </h2>
+      <div
+        className="mt-4 overflow-x-auto rounded-xl border"
+        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+      >
+        <table className="w-full min-w-[720px] text-left text-xs">
+          <thead>
+            <tr
+              className="border-b font-mono uppercase tracking-wider"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+            >
+              <th className="px-4 py-3"># / Explainer</th>
+              <th className="px-4 py-3">Subject</th>
+              <th className="px-4 py-3">Physics Kernel</th>
+              <th className="px-4 py-3">Validated Range</th>
+              <th className="px-4 py-3">Tested Invariant</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+            {EXPLAINERS.map((exp) => {
+              const subj = getSubjectById(exp.subjectId);
+              const meta = VERIFICATION_MATRIX[exp.slug];
+              return (
+                <tr key={exp.slug} className="hover:bg-slate-500/5">
+                  <td className="px-4 py-3 font-medium">
+                    <Link
+                      to={`/explainer/${exp.slug}`}
+                      className="inline-flex items-center gap-1 hover:underline"
+                      style={{ color: 'var(--phys-signal)' }}
+                    >
+                      <span>
+                        {exp.mvpNumber}. {exp.title}
+                      </span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3" style={{ color: 'var(--text-secondary)' }}>
+                    {subj?.shortTitle}
+                  </td>
+                  <td className="px-4 py-3 font-mono" style={{ color: 'var(--text-muted)' }}>
+                    {meta?.kernel ?? '—'}
+                  </td>
+                  <td className="px-4 py-3 font-mono" style={{ color: 'var(--text-secondary)' }}>
+                    {meta?.domainRange ?? '—'}
+                  </td>
+                  <td className="px-4 py-3" style={{ color: 'var(--text-secondary)' }}>
+                    {meta?.invariant ?? '—'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
