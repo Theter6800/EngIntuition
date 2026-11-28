@@ -136,6 +136,21 @@ const VenturiLossExplainer = lazy(() =>
     default: m.VenturiLossExplainer,
   })),
 );
+const ThinAirfoilExplainer = lazy(() =>
+  import('./aerodynamics/ThinAirfoilExplainer').then((m) => ({
+    default: m.ThinAirfoilExplainer,
+  })),
+);
+const CirculationKuttaExplainer = lazy(() =>
+  import('./aerodynamics/CirculationKuttaExplainer').then((m) => ({
+    default: m.CirculationKuttaExplainer,
+  })),
+);
+const LiftingLineExplainer = lazy(() =>
+  import('./aerodynamics/LiftingLineExplainer').then((m) => ({
+    default: m.LiftingLineExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -186,7 +201,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Thin airfoil theory, circulation & Kutta condition, induced drag, lifting-line, and sweep effects.',
     accentColorVar: 'var(--phys-expansion)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'compressible-flow',
@@ -666,6 +681,51 @@ export const EXPLAINERS: ExplainerMeta[] = [
     ],
     tags: ['Bernoulli', 'Venturi', 'cavitation', 'head loss'],
     component: VenturiLossExplainer,
+  },
+  {
+    slug: 'thin-airfoil-theory',
+    subjectId: 'aerodynamics',
+    title: 'Thin Airfoil Theory, Camber & Center of Pressure',
+    tagline:
+      'See how Glauert’s Fourier vortex sheet generates a 2π/rad lift slope and pins the aerodynamic center at c/4.',
+    status: 'live',
+    plannedPhase: 11,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'C_l = \\frac{2\\pi(\\alpha - \\alpha_{L=0})}{\\sqrt{1 - M_\\infty^2}}',
+      'C_{m,c/4} = -\\frac{\\pi}{4}(A_1 - A_2)',
+    ],
+    tags: ['thin airfoil', 'camber', 'aerodynamic center', 'Prandtl-Glauert'],
+    component: ThinAirfoilExplainer,
+  },
+  {
+    slug: 'circulation-kutta-lift',
+    subjectId: 'aerodynamics',
+    title: 'Circulation, Kutta Condition & Kutta–Joukowsky Lift',
+    tagline:
+      'Watch stagnation points migrate as bound circulation Γ transforms symmetric potential flow into lift L′ = ρV∞Γ.',
+    status: 'live',
+    plannedPhase: 11,
+    difficulty: 'foundational',
+    keyEquations: [
+      "L' = \\rho V_\\infty \\Gamma",
+      '\\sin\\theta_s = -\\frac{\\Gamma}{4\\pi V_\\infty R}',
+    ],
+    tags: ['Kutta condition', 'Kutta-Joukowsky', 'Magnus effect', 'potential flow'],
+    component: CirculationKuttaExplainer,
+  },
+  {
+    slug: 'finite-wing-lifting-line',
+    subjectId: 'aerodynamics',
+    title: 'Finite Wing Lifting-Line & Induced Drag',
+    tagline:
+      'Watch wingtip vortices create downwash across the span—tilting lift backward into induced drag C_Di = C_L²/(πeAR).',
+    status: 'live',
+    plannedPhase: 11,
+    difficulty: 'intermediate',
+    keyEquations: ['C_{D,i} = \\frac{C_L^2}{\\pi e\\,AR}', 'e = \\frac{1}{1 + \\delta}'],
+    tags: ['lifting line', 'Prandtl', 'induced drag', 'Oswald efficiency'],
+    component: LiftingLineExplainer,
   },
 ];
 

@@ -51,6 +51,12 @@ const BENCHMARKS = [
     invariants:
       'Blasius 5x/√Re_x thickness, Poiseuille f = 64/Re, Colebrook–White turbulent friction, Bernoulli pressure drop, and water cavitation vapor-pressure check.',
   },
+  {
+    domain: 'Aerodynamics',
+    sources: 'John D. Anderson Jr., Fundamentals of Aerodynamics',
+    invariants:
+      'Thin-airfoil 2π slope & NACA 2412 α_L=0, Kutta–Joukowsky L′ = ρV∞Γ & TE condition, and Prandtl elliptic e = 1.000 & induced drag scaling.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -191,6 +197,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/fluids/venturi.ts',
     domainRange: 'D₁, D₂, V₁, P₁, diffuser loss K_L',
     invariant: 'A₁V₁ = A₂V₂, Bernoulli ΔP, and water cavitation P ≤ 2.34 kPa',
+  },
+  'thin-airfoil-theory': {
+    kernel: 'src/physics/aerodynamics/thinAirfoil.ts',
+    domainRange: 'NACA 4-digit camber 0–7%, M ∈ [0, 0.7]',
+    invariant: '2π lift slope, fixed c/4 AC, NACA 2412 α_L=0 = −2.08°',
+  },
+  'circulation-kutta-lift': {
+    kernel: 'src/physics/aerodynamics/potentialFlow.ts',
+    domainRange: 'Cylinder Γ* ∈ [0, 1.4] & Joukowsky airfoil',
+    invariant: 'Stagnation coalescence at Γ* = 1 and Kutta TE recovery',
+  },
+  'finite-wing-lifting-line': {
+    kernel: 'src/physics/aerodynamics/liftingLine.ts',
+    domainRange: 'AR ∈ [3.5, 18], λ ∈ [0.2, 1.0], washout',
+    invariant: 'Elliptic Oswald e = 1.000 & 2π/(1 + 2/AR) lift slope',
   },
 };
 

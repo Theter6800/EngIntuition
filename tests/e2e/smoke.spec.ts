@@ -28,6 +28,9 @@ const ALL_EXPLAINER_SLUGS = [
   'boundary-layer-growth',
   'pipe-flow-moody',
   'bernoulli-venturi-loss',
+  'thin-airfoil-theory',
+  'circulation-kutta-lift',
+  'finite-wing-lifting-line',
 ];
 
 for (const viewport of [
@@ -67,7 +70,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(27 \/ 27 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(30 \/ 30 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
