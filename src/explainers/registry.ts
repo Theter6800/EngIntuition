@@ -91,6 +91,21 @@ const TwoDofModesExplainer = lazy(() =>
     default: m.TwoDofModesExplainer,
   })),
 );
+const MohrsCircleExplainer = lazy(() =>
+  import('./structures/MohrsCircleExplainer').then((m) => ({
+    default: m.MohrsCircleExplainer,
+  })),
+);
+const BeamBendingExplainer = lazy(() =>
+  import('./structures/BeamBendingExplainer').then((m) => ({
+    default: m.BeamBendingExplainer,
+  })),
+);
+const ColumnBucklingExplainer = lazy(() =>
+  import('./structures/ColumnBucklingExplainer').then((m) => ({
+    default: m.ColumnBucklingExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -111,7 +126,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Mohr’s circle, beam bending, torsion, buckling instabilities, and composite laminate stress intuition.',
     accentColorVar: 'var(--phys-shock)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'mechanical-vibrations',
@@ -493,6 +508,47 @@ export const EXPLAINERS: ExplainerMeta[] = [
     keyEquations: ['(K - \\omega^2 M)\\phi = \\mathbf{0}'],
     tags: ['mode shapes', 'eigenvalues', 'beating', 'tuned mass damper'],
     component: TwoDofModesExplainer,
+  },
+  {
+    slug: 'mohrs-circle-stress',
+    subjectId: 'structural-mechanics',
+    title: '2D Stress Transformation & Mohr’s Circle',
+    tagline:
+      'Rotate a stress element by θ and watch its state trace Mohr’s circle by 2θ to reveal principal stresses and max shear.',
+    status: 'live',
+    plannedPhase: 8,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\sigma_{1,2} = \\frac{\\sigma_x + \\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}',
+    ],
+    tags: ['Mohr circle', 'principal stress', 'von Mises', 'Tresca'],
+    component: MohrsCircleExplainer,
+  },
+  {
+    slug: 'beam-bending-shear-moment',
+    subjectId: 'structural-mechanics',
+    title: 'Beam Bending, Shear & Moment Diagrams',
+    tagline:
+      'Connect applied loads directly to Shear V(x), Bending Moment M(x), and exact Euler–Bernoulli deflection.',
+    status: 'live',
+    plannedPhase: 8,
+    difficulty: 'intermediate',
+    keyEquations: ['EI\\frac{d^4 v}{dx^4} = w(x)', '\\sigma = -\\frac{My}{I}'],
+    tags: ['V-M diagram', 'cantilever', 'simply supported', 'flexure'],
+    component: BeamBendingExplainer,
+  },
+  {
+    slug: 'euler-column-buckling',
+    subjectId: 'structural-mechanics',
+    title: 'Euler Column Buckling & Slenderness',
+    tagline:
+      'See how boundary conditions scale Le = KL and why slender columns buckle elastically far below yield.',
+    status: 'live',
+    plannedPhase: 8,
+    difficulty: 'intermediate',
+    keyEquations: ['P_{\\text{cr}} = \\frac{\\pi^2 E I_{\\min}}{(K L)^2}'],
+    tags: ['buckling', 'slenderness', 'Euler', 'Johnson parabola'],
+    component: ColumnBucklingExplainer,
   },
 ];
 

@@ -33,6 +33,12 @@ const BENCHMARKS = [
     invariants:
       'Undamped total energy conservation, TR(√2, ζ) = 1 transmissibility pivot, exact symmetric 2-DOF eigenvalues √(k/m) & √(3k/m), and TMD anti-resonance notch.',
   },
+  {
+    domain: 'Structural Mechanics & Strength of Materials',
+    sources: 'Beer, Johnston, DeWolf & Mazurek, Mechanics of Materials',
+    invariants:
+      'Stress trace invariance σx+σy, zero shear on principal axes, exact PL³/(48EI) & wL⁴/(8EI) deflections, and 1/K² Euler buckling scaling.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -128,6 +134,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/vibrations/twoDofVibration.ts',
     domainRange: 'm₁,m₂, k₁,kc,k₂ ≥ 0',
     invariant: 'Exact 2×2 eigenvalues and TMD notch at √((kc+k₂)/m₂)',
+  },
+  'mohrs-circle-stress': {
+    kernel: 'src/physics/structures/mohrsCircle.ts',
+    domainRange: 'σx,σy ∈ [−150, 150], τxy ∈ [−100, 100] MPa',
+    invariant: 'Trace invariance σx′+σy′ = σx+σy; zero shear at θp',
+  },
+  'beam-bending-shear-moment': {
+    kernel: 'src/physics/structures/beamBending.ts',
+    domainRange: 'L ∈ [1, 10] m, simply supported & cantilever',
+    invariant: 'Exact PL³/(48EI) midspan & wL⁴/(8EI) tip deflections',
+  },
+  'euler-column-buckling': {
+    kernel: 'src/physics/structures/columnBuckling.ts',
+    domainRange: 'K ∈ {0.5, 0.7, 1.0, 2.0}, Steel / Al / Ti',
+    invariant: '1/K² critical load scaling and Johnson–Euler split',
   },
 };
 

@@ -19,6 +19,9 @@ const ALL_EXPLAINER_SLUGS = [
   'sdof-free-damped-vibration',
   'forced-vibration-resonance',
   'two-dof-normal-modes',
+  'mohrs-circle-stress',
+  'beam-bending-shear-moment',
+  'euler-column-buckling',
 ];
 
 for (const viewport of [
@@ -58,7 +61,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(18 \/ 18 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(21 \/ 21 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
