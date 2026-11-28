@@ -39,6 +39,12 @@ const BENCHMARKS = [
     invariants:
       'Stress trace invariance σx+σy, zero shear on principal axes, exact PL³/(48EI) & wL⁴/(8EI) deflections, and 1/K² Euler buckling scaling.',
   },
+  {
+    domain: 'Engineering Mathematics',
+    sources: 'Gilbert Strang, Linear Algebra; Erwin Kreyszig, Advanced Engineering Mathematics',
+    invariants:
+      'Av = λv eigenpair verification, trace/determinant sum-product identities, ~8.95% Wilbraham–Gibbs overshoot, and Dahlquist Euler/RK4 stability boundaries.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -149,6 +155,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/structures/columnBuckling.ts',
     domainRange: 'K ∈ {0.5, 0.7, 1.0, 2.0}, Steel / Al / Ti',
     invariant: '1/K² critical load scaling and Johnson–Euler split',
+  },
+  'eigenvalues-eigenvectors-2d': {
+    kernel: 'src/physics/math/eigen2d.ts',
+    domainRange: '2×2 real matrices a_ij ∈ [−3, 3]',
+    invariant: 'Av = λv, tr = λ₁+λ₂, det = λ₁λ₂, complex rotation ±j',
+  },
+  'fourier-series-decomposition': {
+    kernel: 'src/physics/math/fourierSeries.ts',
+    domainRange: 'N ∈ [1, 45] harmonics across 4 waveforms',
+    invariant: 'L² triangle convergence and ~8.95% Gibbs overshoot',
+  },
+  'numerical-ode-stability': {
+    kernel: 'src/physics/math/odeStability.ts',
+    domainRange: 'λ, ω ∈ [0.5, 5], Δt ∈ [0.05, 1.6] s',
+    invariant: 'Euler λΔt ≤ 2 vs RK4 |R(z)| ≤ 1 stability regions',
   },
 };
 

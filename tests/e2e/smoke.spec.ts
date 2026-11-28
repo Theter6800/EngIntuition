@@ -22,6 +22,9 @@ const ALL_EXPLAINER_SLUGS = [
   'mohrs-circle-stress',
   'beam-bending-shear-moment',
   'euler-column-buckling',
+  'eigenvalues-eigenvectors-2d',
+  'fourier-series-decomposition',
+  'numerical-ode-stability',
 ];
 
 for (const viewport of [
@@ -61,7 +64,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(21 \/ 21 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(24 \/ 24 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

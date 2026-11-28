@@ -106,6 +106,21 @@ const ColumnBucklingExplainer = lazy(() =>
     default: m.ColumnBucklingExplainer,
   })),
 );
+const EigenvaluesExplainer = lazy(() =>
+  import('./math/EigenvaluesExplainer').then((m) => ({
+    default: m.EigenvaluesExplainer,
+  })),
+);
+const FourierSeriesExplainer = lazy(() =>
+  import('./math/FourierSeriesExplainer').then((m) => ({
+    default: m.FourierSeriesExplainer,
+  })),
+);
+const OdeStabilityExplainer = lazy(() =>
+  import('./math/OdeStabilityExplainer').then((m) => ({
+    default: m.OdeStabilityExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -116,7 +131,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Linear algebra, eigenvalues, Laplace & Fourier transforms, differential equations, and numerical methods.',
     accentColorVar: 'var(--phys-theory)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'structural-mechanics',
@@ -549,6 +564,49 @@ export const EXPLAINERS: ExplainerMeta[] = [
     keyEquations: ['P_{\\text{cr}} = \\frac{\\pi^2 E I_{\\min}}{(K L)^2}'],
     tags: ['buckling', 'slenderness', 'Euler', 'Johnson parabola'],
     component: ColumnBucklingExplainer,
+  },
+  {
+    slug: 'eigenvalues-eigenvectors-2d',
+    subjectId: 'engineering-math',
+    title: 'Eigenvalues, Eigenvectors & Matrix Geometry',
+    tagline:
+      'Watch a 2×2 matrix warp space and spin test vector v until Av aligns along an invariant eigen-line.',
+    status: 'live',
+    plannedPhase: 9,
+    difficulty: 'foundational',
+    keyEquations: [
+      'A\\mathbf{v} = \\lambda\\mathbf{v}',
+      '\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0',
+    ],
+    tags: ['linear algebra', 'eigenvalues', 'eigenvectors', 'complex roots'],
+    component: EigenvaluesExplainer,
+  },
+  {
+    slug: 'fourier-series-decomposition',
+    subjectId: 'engineering-math',
+    title: 'Fourier Series & Gibbs Phenomenon',
+    tagline:
+      'Stack rotating harmonic phasors to synthesize waveforms and watch the ~9% Gibbs overshoot persist at jumps.',
+    status: 'live',
+    plannedPhase: 9,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'S_N(\\theta) = \\frac{a_0}{2} + \\sum_{n=1}^N (a_n\\cos n\\theta + b_n\\sin n\\theta)',
+    ],
+    tags: ['Fourier series', 'harmonics', 'Gibbs phenomenon', 'spectrum'],
+    component: FourierSeriesExplainer,
+  },
+  {
+    slug: 'numerical-ode-stability',
+    subjectId: 'engineering-math',
+    title: 'Numerical ODE Solvers & Stability (Euler vs. RK4)',
+    tagline: 'Compare Forward Euler and RK4 in time and in the complex z = λΔt stability plane.',
+    status: 'live',
+    plannedPhase: 9,
+    difficulty: 'intermediate',
+    keyEquations: ['R_{\\text{Euler}}(z) = 1 + z', '|R(z)| \\le 1'],
+    tags: ['Runge-Kutta', 'Euler method', 'numerical stability', 'stiff ODE'],
+    component: OdeStabilityExplainer,
   },
 ];
 
