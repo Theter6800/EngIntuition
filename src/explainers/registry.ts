@@ -286,6 +286,41 @@ const EccentricBoltsSpringsExplainer = lazy(() =>
     default: m.EccentricBoltsSpringsExplainer,
   })),
 );
+const FeCarbonPhaseExplainer = lazy(() =>
+  import('./manufacturing/FeCarbonPhaseExplainer').then((m) => ({
+    default: m.FeCarbonPhaseExplainer,
+  })),
+);
+const MerchantsCircleExplainer = lazy(() =>
+  import('./manufacturing/MerchantsCircleExplainer').then((m) => ({
+    default: m.MerchantsCircleExplainer,
+  })),
+);
+const CastingRollingExplainer = lazy(() =>
+  import('./manufacturing/CastingRollingExplainer').then((m) => ({
+    default: m.CastingRollingExplainer,
+  })),
+);
+const MetrologyFitsExplainer = lazy(() =>
+  import('./manufacturing/MetrologyFitsExplainer').then((m) => ({
+    default: m.MetrologyFitsExplainer,
+  })),
+);
+const GraphicalLpExplainer = lazy(() =>
+  import('./industrial/GraphicalLpExplainer').then((m) => ({
+    default: m.GraphicalLpExplainer,
+  })),
+);
+const PertCpmExplainer = lazy(() =>
+  import('./industrial/PertCpmExplainer').then((m) => ({
+    default: m.PertCpmExplainer,
+  })),
+);
+const EoqQueueingExplainer = lazy(() =>
+  import('./industrial/EoqQueueingExplainer').then((m) => ({
+    default: m.EoqQueueingExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -336,6 +371,26 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Fatigue endurance design (Soderberg/Goodman/Gerber), eccentric bolted joints, and helical spring Wahl stress.',
     accentColorVar: 'var(--phys-critical)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'manufacturing-materials',
+    order: 17,
+    title: 'Manufacturing & Engineering Materials',
+    shortTitle: 'Manufacturing',
+    description:
+      'Fe–Fe₃C Lever Rule, Merchant’s cutting circle & Taylor tool life, Chvorinov casting, rolling, and metrology fits.',
+    accentColorVar: 'var(--phys-shock)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'industrial-engineering',
+    order: 18,
+    title: 'Industrial Engineering & OR',
+    shortTitle: 'Industrial / OR',
+    description:
+      'Graphical LP simplex corners, PERT/CPM critical paths, Harris EOQ inventory optimization, and M/M/1 queues.',
+    accentColorVar: 'var(--phys-theory)',
     hasMvpExplainers: true,
   },
   {
@@ -487,6 +542,13 @@ const GATE_ME_SLUGS = new Set([
   'failure-theories-yield',
   'fatigue-soderberg-goodman',
   'eccentric-bolts-springs',
+  'fe-c-phase-diagram',
+  'merchants-cutting-circle',
+  'casting-forming-mechanics',
+  'metrology-limits-fits',
+  'graphical-simplex-lp',
+  'pert-cpm-critical-path',
+  'eoq-inventory-queueing',
 ]);
 
 const EXPLAINERS_RAW: ExplainerMeta[] = [
@@ -1335,6 +1397,100 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     ],
     tags: ['eccentric bolts', 'Wahl factor', 'helical spring', 'GATE ME'],
     component: EccentricBoltsSpringsExplainer,
+  },
+  {
+    slug: 'fe-c-phase-diagram',
+    subjectId: 'manufacturing-materials',
+    title: 'Iron–Carbon (Fe–Fe₃C) Phase Diagram & Lever Rule',
+    tagline:
+      'Trace Ferrite, Pearlite, Austenite, and Cementite Lever Rule tie-lines across steel and cast-iron compositions.',
+    status: 'live',
+    plannedPhase: 17,
+    difficulty: 'foundational',
+    keyEquations: ['W_{\\text{pro-}\\alpha} = \\frac{0.76 - C_0}{0.76 - 0.022}'],
+    tags: ['Fe-C phase diagram', 'Lever rule', 'pearlite', 'steel', 'GATE ME'],
+    component: FeCarbonPhaseExplainer,
+  },
+  {
+    slug: 'merchants-cutting-circle',
+    subjectId: 'manufacturing-materials',
+    title: 'Metal Cutting (Merchant’s Circle) & Taylor Tool Life',
+    tagline:
+      'Inscribe cutting, thrust, shear, and friction forces on Merchant’s resultant circle and track V T^n = C tool wear.',
+    status: 'live',
+    plannedPhase: 17,
+    difficulty: 'intermediate',
+    keyEquations: ['2\\phi + \\beta - \\alpha = 90^\\circ', 'V T^n = C'],
+    tags: ['Merchant circle', 'shear angle', 'Taylor tool life', 'machining', 'GATE ME'],
+    component: MerchantsCircleExplainer,
+  },
+  {
+    slug: 'casting-forming-mechanics',
+    subjectId: 'manufacturing-materials',
+    title: 'Casting Solidification (Chvorinov’s Rule) & Metal Rolling',
+    tagline:
+      'Rank Sphere/Cylinder/Cube riser solidification via (V/A)² and verify self-biting rolling draft Δh_max = μ²R.',
+    status: 'live',
+    plannedPhase: 17,
+    difficulty: 'intermediate',
+    keyEquations: ['t_s = C_m\\left(\\frac{V}{A}\\right)^2', '\\Delta h_{\\max} = \\mu^2 R'],
+    tags: ['Chvorinov', 'casting riser', 'metal rolling', 'forming', 'GATE ME'],
+    component: CastingRollingExplainer,
+  },
+  {
+    slug: 'metrology-limits-fits',
+    subjectId: 'manufacturing-materials',
+    title: 'Metrology: Hole/Shaft Limits, Fits & Taylor’s Gauges',
+    tagline:
+      'Classify Clearance, Transition, and Interference tolerances on Hole-Basis H and size GO / NO-GO plug and ring gauges.',
+    status: 'live',
+    plannedPhase: 17,
+    difficulty: 'foundational',
+    keyEquations: ['C_{\\min} = \\text{EI} - \\text{es}', 'C_{\\max} = \\text{ES} - \\text{ei}'],
+    tags: ['limits and fits', 'Taylor principle', 'GO gauge', 'metrology', 'GATE ME'],
+    component: MetrologyFitsExplainer,
+  },
+  {
+    slug: 'graphical-simplex-lp',
+    subjectId: 'industrial-engineering',
+    title: 'Graphical Linear Programming & Simplex Corner Sensitivity',
+    tagline:
+      'Locate extreme polygon vertices, shadow sensitivity, and alternate-optima edges live.',
+    status: 'live',
+    plannedPhase: 18,
+    difficulty: 'foundational',
+    keyEquations: ['\\max Z = c_1 x_1 + c_2 x_2'],
+    tags: ['linear programming', 'simplex', 'feasible region', 'OR', 'GATE ME'],
+    component: GraphicalLpExplainer,
+  },
+  {
+    slug: 'pert-cpm-critical-path',
+    subjectId: 'industrial-engineering',
+    title: 'PERT / CPM Project Network, Total Float & Completion Probability',
+    tagline:
+      'Run forward/backward passes to expose zero-slack Critical Paths and normal deadline probabilities.',
+    status: 'live',
+    plannedPhase: 18,
+    difficulty: 'intermediate',
+    keyEquations: [
+      't_e = \\frac{t_o + 4t_m + t_p}{6}',
+      '\\sigma_p = \\sqrt{\\sum_{\\text{crit}}\\sigma_i^2}',
+    ],
+    tags: ['PERT', 'CPM', 'critical path', 'total float', 'GATE ME'],
+    component: PertCpmExplainer,
+  },
+  {
+    slug: 'eoq-inventory-queueing',
+    subjectId: 'industrial-engineering',
+    title: 'EOQ Inventory Control & M/M/1 Queueing Theory',
+    tagline:
+      'Balance Ordering vs. Holding costs at Q* = √(2DC₀/C_h) and watch M/M/1 queues explode hyperbolically as ρ → 1.',
+    status: 'live',
+    plannedPhase: 18,
+    difficulty: 'foundational',
+    keyEquations: ['Q^* = \\sqrt{\\frac{2DC_o}{C_h}}', 'L_q = \\frac{\\rho^2}{1 - \\rho}'],
+    tags: ['EOQ', 'inventory', 'M/M/1 queue', 'Little law', 'GATE ME'],
+    component: EoqQueueingExplainer,
   },
 ];
 

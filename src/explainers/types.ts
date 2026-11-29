@@ -16,7 +16,9 @@ export type SubjectId =
   | 'orbital-mechanics'
   | 'thermodynamics'
   | 'heat-transfer'
-  | 'robotics-systems';
+  | 'robotics-systems'
+  | 'manufacturing-materials'
+  | 'industrial-engineering';
 
 export type ExplainerStatus = 'live' | 'planned';
 

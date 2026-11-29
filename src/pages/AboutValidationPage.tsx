@@ -88,6 +88,12 @@ const BENCHMARKS = [
     invariants:
       'Belt exp(μθ) & rolling a = g sinθ/(1+k), Grashof s+l ≤ p+q, Willis planetary speeds, ΔE = Iω²Cs, Lamé thick hoop profile, pure-shear √3 vs 2 yield ratio, and Soderberg/Goodman/Wahl margins.',
   },
+  {
+    domain: 'Manufacturing, Materials & Industrial OR',
+    sources: 'A. Ghosh & A. K. Mallik; W. D. Callister; H. A. Taha',
+    invariants:
+      'Fe–C Lever Rule mass balance, Merchant resultant circle R²=Fc²+Ft², Chvorinov Sphere>Cyl>Cube freeze, Taylor MMC/LMC fits, LP corner vertices, PERT critical variance, and EOQ/M/M/1 laws.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -378,6 +384,41 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/machineDesign/fatigueAndJoints.ts',
     domainRange: 'e ∈ [0, 260] mm, spring index C ∈ [3.5, 12]',
     invariant: 'Critical TR/BR bolt vector sum & Wahl factor K_W',
+  },
+  'fe-c-phase-diagram': {
+    kernel: 'src/physics/manufacturing/materialsAndCutting.ts',
+    domainRange: 'C ∈ [0.05, 4.3] wt%, T ∈ [450, 1500] °C',
+    invariant: 'Lever Rule sum = 100% & 0.76% eutectoid 100% pearlite',
+  },
+  'merchants-cutting-circle': {
+    kernel: 'src/physics/manufacturing/materialsAndCutting.ts',
+    domainRange: 'α ∈ [−10°, 25°], β ∈ [15°, 40°], V ∈ [30, 180] m/min',
+    invariant: 'R² = Fc²+Ft² = F²+N² & Merchant 2φ+β−α = 90°',
+  },
+  'casting-forming-mechanics': {
+    kernel: 'src/physics/manufacturing/castingFormingMetrology.ts',
+    domainRange: 'V ∈ [200, 4000] cm³, μ ∈ [0.05, 0.3], R ∈ [100, 350] mm',
+    invariant: 'Sphere > Cylinder > Cube t_s & Δh_max = μ²R',
+  },
+  'metrology-limits-fits': {
+    kernel: 'src/physics/manufacturing/castingFormingMetrology.ts',
+    domainRange: 'Hole H7 vs. Shaft deviations ∈ [−60, +60] μm',
+    invariant: 'Clearance/Transition/Interference & Taylor GO/NO-GO limits',
+  },
+  'graphical-simplex-lp': {
+    kernel: 'src/physics/industrial/operationsResearch.ts',
+    domainRange: '2 decision vars, 3 binding/slack resource caps',
+    invariant: 'Convex half-plane vertices & alternate-optima slopes',
+  },
+  'pert-cpm-critical-path': {
+    kernel: 'src/physics/industrial/operationsResearch.ts',
+    domainRange: '6-activity PERT/CPM DAG with Beta spread',
+    invariant: 'TF = 0 critical path & Σσ² normal deadline Z-score',
+  },
+  'eoq-inventory-queueing': {
+    kernel: 'src/physics/industrial/operationsResearch.ts',
+    domainRange: 'D, C_o, C_h & Poisson λ/μ < 1 M/M/1 queue',
+    invariant: 'Q* = √(2DC₀/C_h) cost equality & L_q = ρ²/(1−ρ)',
   },
 };
 

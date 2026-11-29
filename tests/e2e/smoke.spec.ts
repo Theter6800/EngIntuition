@@ -58,6 +58,13 @@ const ALL_EXPLAINER_SLUGS = [
   'failure-theories-yield',
   'fatigue-soderberg-goodman',
   'eccentric-bolts-springs',
+  'fe-c-phase-diagram',
+  'merchants-cutting-circle',
+  'casting-forming-mechanics',
+  'metrology-limits-fits',
+  'graphical-simplex-lp',
+  'pert-cpm-critical-path',
+  'eoq-inventory-queueing',
 ];
 
 for (const viewport of [
@@ -102,7 +109,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(57 \/ 57 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(64 \/ 64 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
