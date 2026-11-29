@@ -49,6 +49,12 @@ export interface PracticeQuestion<
   prompt: string;
   options: readonly string[];
   correctIndex: number;
+  natAnswer?: {
+    target: number;
+    tolerancePct?: number;
+    toleranceAbs?: number;
+    unit?: string;
+  };
   explanation: string;
   scenarioLabel?: string;
   scenarioParams?: Partial<T>;

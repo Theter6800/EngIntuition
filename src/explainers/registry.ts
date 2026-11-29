@@ -196,6 +196,51 @@ const TrajectoryPlanningExplainer = lazy(() =>
     default: m.TrajectoryPlanningExplainer,
   })),
 );
+const ConductionCriticalRadiusExplainer = lazy(() =>
+  import('./heatTransfer/ConductionCriticalRadiusExplainer').then((m) => ({
+    default: m.ConductionCriticalRadiusExplainer,
+  })),
+);
+const FinsLumpedExplainer = lazy(() =>
+  import('./heatTransfer/FinsLumpedExplainer').then((m) => ({
+    default: m.FinsLumpedExplainer,
+  })),
+);
+const HeatExchangersLmtdNtuExplainer = lazy(() =>
+  import('./heatTransfer/HeatExchangersLmtdNtuExplainer').then((m) => ({
+    default: m.HeatExchangersLmtdNtuExplainer,
+  })),
+);
+const RadiationShieldsExplainer = lazy(() =>
+  import('./heatTransfer/RadiationShieldsExplainer').then((m) => ({
+    default: m.RadiationShieldsExplainer,
+  })),
+);
+const OttoDieselDualExplainer = lazy(() =>
+  import('./thermo/OttoDieselDualExplainer').then((m) => ({
+    default: m.OttoDieselDualExplainer,
+  })),
+);
+const RankineCycleExplainer = lazy(() =>
+  import('./thermo/RankineCycleExplainer').then((m) => ({
+    default: m.RankineCycleExplainer,
+  })),
+);
+const VcrPsychrometricsExplainer = lazy(() =>
+  import('./thermo/VcrPsychrometricsExplainer').then((m) => ({
+    default: m.VcrPsychrometricsExplainer,
+  })),
+);
+const HydrostaticsBuoyancyExplainer = lazy(() =>
+  import('./fluids/HydrostaticsBuoyancyExplainer').then((m) => ({
+    default: m.HydrostaticsBuoyancyExplainer,
+  })),
+);
+const TurbomachineryTrianglesExplainer = lazy(() =>
+  import('./fluids/TurbomachineryTrianglesExplainer').then((m) => ({
+    default: m.TurbomachineryTrianglesExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -304,13 +349,23 @@ export const SUBJECTS: SubjectMeta[] = [
     title: 'Thermodynamics',
     shortTitle: 'Thermo',
     description:
-      'Carnot, Brayton & Rankine cycles, entropy generation, T-s diagrams, and exergy destruction.',
+      'Carnot, Otto, Diesel, Dual, Brayton & Rankine cycles, VCR refrigeration, entropy, and exergy destruction.',
     accentColorVar: 'var(--phys-shock)',
     hasMvpExplainers: true,
   },
   {
-    id: 'robotics-systems',
+    id: 'heat-transfer',
     order: 12,
+    title: 'Heat Transfer',
+    shortTitle: 'Heat Transfer',
+    description:
+      'Critical radius of insulation, fins & Biot lumped cooling, LMTD / ε-NTU heat exchangers, and radiation shields.',
+    accentColorVar: 'var(--phys-critical)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'robotics-systems',
+    order: 13,
     title: 'Robotics & Engineering Systems',
     shortTitle: 'Robotics',
     description:
@@ -320,7 +375,37 @@ export const SUBJECTS: SubjectMeta[] = [
   },
 ];
 
-export const EXPLAINERS: ExplainerMeta[] = [
+const GATE_ME_SLUGS = new Set([
+  'eigenvalues-eigenvectors-2d',
+  'fourier-series-decomposition',
+  'numerical-ode-stability',
+  'mohrs-circle-stress',
+  'beam-bending-shear-moment',
+  'euler-column-buckling',
+  'sdof-free-damped-vibration',
+  'forced-vibration-resonance',
+  'two-dof-normal-modes',
+  'boundary-layer-growth',
+  'pipe-flow-moody',
+  'bernoulli-venturi-loss',
+  'hydrostatics-metacentric-stability',
+  'turbomachinery-velocity-triangles',
+  'stagnation-temperature-pressure',
+  'normal-shock-wave',
+  'convergent-divergent-nozzle',
+  'ideal-gas-cycles',
+  'second-law-exergy',
+  'heat-engine-carnot-cop',
+  'otto-diesel-dual-comparison',
+  'rankine-vapor-power-cycle',
+  'vcr-ph-psychrometrics',
+  'conduction-critical-radius',
+  'fins-lumped-transient',
+  'heat-exchangers-lmtd-ntu',
+  'radiation-shields-view-factor',
+]);
+
+const EXPLAINERS_RAW: ExplainerMeta[] = [
   {
     slug: 'mach-number-flow-regimes',
     mvpNumber: 1,
@@ -908,45 +993,139 @@ export const EXPLAINERS: ExplainerMeta[] = [
     component: TrajectoryPlanningExplainer,
   },
   {
-    slug: 'planar-kinematics-jacobian',
-    subjectId: 'robotics-systems',
-    title: '2-Link Kinematics, Jacobian & Manipulability Ellipse',
+    slug: 'conduction-critical-radius',
+    subjectId: 'heat-transfer',
+    title: 'Radial Conduction & Critical Radius of Insulation',
     tagline:
-      'Solve dual-branch inverse kinematics and watch manipulability ellipses collapse into a line at θ₂ = 0° singularities.',
+      'Adding insulation increases conductive R yet shrinks outer convective R—boosting thin-wire heat loss up to r_c = k/h.',
     status: 'live',
-    plannedPhase: 14,
+    plannedPhase: 15,
     difficulty: 'foundational',
-    keyEquations: ['\\dot{\\mathbf{x}} = J(\\theta)\\dot{\\theta}', '\\det J = L_1 L_2 \\sin\\theta_2'],
-    tags: ['inverse kinematics', 'Jacobian', 'singularity', 'manipulability'],
-    component: PlanarKinematicsExplainer,
+    keyEquations: ['r_{c,\\text{cyl}} = \\frac{k}{h}', 'r_{c,\\text{sph}} = \\frac{2k}{h}'],
+    tags: ['conduction', 'critical radius', 'thermal resistance', 'GATE ME'],
+    component: ConductionCriticalRadiusExplainer,
   },
   {
-    slug: 'kalman-filter-fusion',
-    subjectId: 'robotics-systems',
-    title: 'Kalman Filter Sensor Fusion (Predict–Measure–Update)',
+    slug: 'fins-lumped-transient',
+    subjectId: 'heat-transfer',
+    title: 'Extended Surfaces (Fins) & Lumped Capacitance',
     tagline:
-      'Balance process uncertainty Q against measurement variance R to watch optimal Kalman Gain K emerge recursively.',
+      'Trace fin temperature T(x), efficiency tanh(mL)/mL, and Biot number Bi ≤ 0.1 transient cooling.',
     status: 'live',
-    plannedPhase: 14,
+    plannedPhase: 15,
     difficulty: 'intermediate',
-    keyEquations: ['K_k = P^- H^T (H P^- H^T + R)^{-1}', '\\hat{x} = x^- + K(z - H x^-)'],
-    tags: ['Kalman filter', 'sensor fusion', 'state estimation', 'covariance'],
-    component: KalmanFilterExplainer,
+    keyEquations: [
+      '\\eta_{\\text{ins}} = \\frac{\\tanh(mL)}{mL}',
+      '\\text{Bi} = \\frac{h L_c}{k} \\le 0.1',
+    ],
+    tags: ['fins', 'Biot number', 'lumped capacitance', 'GATE ME'],
+    component: FinsLumpedExplainer,
   },
   {
-    slug: 'trajectory-planning-kinematics',
-    subjectId: 'robotics-systems',
-    title: 'Robotic Trajectory Planning: Trapezoid vs. Minimum-Jerk',
+    slug: 'heat-exchangers-lmtd-ntu',
+    subjectId: 'heat-transfer',
+    title: 'Heat Exchangers: LMTD & ε–NTU Method',
     tagline:
-      'Compare time-optimal infinite-jerk trapezoids against C² smooth minimum-jerk quintics and harmonic S-curves.',
+      'Compare parallel-flow vs. counterflow temperature pinch and effectiveness saturation across C_r.',
     status: 'live',
-    plannedPhase: 14,
+    plannedPhase: 15,
     difficulty: 'intermediate',
-    keyEquations: ['s(\\tau) = 10\\tau^3 - 15\\tau^4 + 6\\tau^5'],
-    tags: ['trajectory planning', 'minimum jerk', 'trapezoidal profile', 'S-curve'],
-    component: TrajectoryPlanningExplainer,
+    keyEquations: [
+      '\\Delta T_{\\text{lm}} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1/\\Delta T_2)}',
+      '\\dot{Q} = \\varepsilon C_{\\min}\\Delta T_{\\max}',
+    ],
+    tags: ['LMTD', 'NTU', 'counterflow', 'heat exchanger', 'GATE ME'],
+    component: HeatExchangersLmtdNtuExplainer,
+  },
+  {
+    slug: 'radiation-shields-view-factor',
+    subjectId: 'heat-transfer',
+    title: 'Thermal Radiation Enclosures & N-Shield Attenuation',
+    tagline:
+      'Insert N gray shields to cut radiative flux by 1/(N+1) and compare shiny low-emissivity foil.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: ['\\frac{q_N}{q_0} = \\frac{1}{N + 1}'],
+    tags: ['radiation shields', 'view factor', 'emissivity', 'Wien law', 'GATE ME'],
+    component: RadiationShieldsExplainer,
+  },
+  {
+    slug: 'otto-diesel-dual-comparison',
+    subjectId: 'thermodynamics',
+    title: 'Otto vs. Diesel vs. Dual Cycle Comparison (GATE Trap)',
+    tagline:
+      'Flip between identical compression ratio r_v and identical peak pressure P_max to watch efficiency rankings reverse.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\eta_{\\text{Diesel}} = 1 - \\frac{1}{r_v^{\\gamma-1}}\\left[\\frac{r_c^\\gamma - 1}{\\gamma(r_c-1)}\\right]',
+    ],
+    tags: ['Otto', 'Diesel', 'Dual cycle', 'cut-off ratio', 'GATE ME'],
+    component: OttoDieselDualExplainer,
+  },
+  {
+    slug: 'rankine-vapor-power-cycle',
+    subjectId: 'thermodynamics',
+    title: 'Rankine Vapor Power Cycle & T–s Saturation Dome',
+    tagline:
+      'Keep pump Back-Work Ratio below 2% and balance boiler pressure against turbine exhaust moisture x₄.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: ['w_p \\approx v_f(P_b - P_c)', '\\eta = \\frac{w_T - w_p}{h_3 - h_2}'],
+    tags: ['Rankine', 'steam turbine', 'dryness fraction', 'GATE ME'],
+    component: RankineCycleExplainer,
+  },
+  {
+    slug: 'vcr-ph-psychrometrics',
+    subjectId: 'thermodynamics',
+    title: 'Vapor-Compression Refrigeration (VCR) & Psychrometrics',
+    tagline:
+      'Track subcooling and isenthalpic throttling h₄ = h₃ alongside moist-air dew point dehumidification.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: ['h_4 = h_3', '\\text{COP}_R = \\frac{h_1 - h_4}{h_2 - h_1}'],
+    tags: ['VCR', 'refrigeration', 'psychrometrics', 'dew point', 'GATE ME'],
+    component: VcrPsychrometricsExplainer,
+  },
+  {
+    slug: 'hydrostatics-metacentric-stability',
+    subjectId: 'fluid-mechanics',
+    title: 'Hydrostatic Gates (Center of Pressure) & Metacentric Stability',
+    tagline:
+      'Verify y_cp > ȳ on submerged inclined gates and floating barge capsizing thresholds via GM = KB + BM − KG.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'foundational',
+    keyEquations: [
+      'y_{cp} = \\bar{y} + \\frac{I_G}{A\\bar{y}}',
+      '\\text{GM} = \\text{KB} + \\frac{I_{\\text{wl}}}{\\forall} - \\text{KG}',
+    ],
+    tags: ['hydrostatics', 'center of pressure', 'metacentric height', 'GATE ME'],
+    component: HydrostaticsBuoyancyExplainer,
+  },
+  {
+    slug: 'turbomachinery-velocity-triangles',
+    subjectId: 'fluid-mechanics',
+    title: 'Turbomachinery Velocity Triangles & Euler Head',
+    tagline:
+      'Tilt impeller exit blade angle β₂ to control whirl V_w2, Euler head H_e = u₂V_w2/g, and H–Q curve stability.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: ['H_e = \\frac{u_2 V_{w2}}{g}', 'R = 1 - \\frac{V_{w2}}{2u_2}'],
+    tags: ['Euler equation', 'velocity triangle', 'centrifugal pump', 'GATE ME'],
+    component: TurbomachineryTrianglesExplainer,
   },
 ];
+
+export const EXPLAINERS: ExplainerMeta[] = EXPLAINERS_RAW.map((exp) => ({
+  ...exp,
+  gateMe: exp.gateMe ?? GATE_ME_SLUGS.has(exp.slug),
+}));
 
 export function getSubjectById(id: SubjectId): SubjectMeta | undefined {
   return SUBJECTS.find((subject) => subject.id === id);

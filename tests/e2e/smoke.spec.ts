@@ -40,6 +40,15 @@ const ALL_EXPLAINER_SLUGS = [
   'planar-kinematics-jacobian',
   'kalman-filter-fusion',
   'trajectory-planning-kinematics',
+  'conduction-critical-radius',
+  'fins-lumped-transient',
+  'heat-exchangers-lmtd-ntu',
+  'radiation-shields-view-factor',
+  'otto-diesel-dual-comparison',
+  'rankine-vapor-power-cycle',
+  'vcr-ph-psychrometrics',
+  'hydrostatics-metacentric-stability',
+  'turbomachinery-velocity-triangles',
 ];
 
 for (const viewport of [
@@ -73,13 +82,18 @@ for (const viewport of [
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Subjects & Visualizers');
       await page.getByPlaceholder(/Search shocks/i).fill('nozzle');
       await expect(page.getByText('Convergent–Divergent Nozzle Expansion')).toBeVisible();
+      await page.getByPlaceholder(/Search shocks/i).fill('');
+      await page.getByRole('button', { name: /GATE ME Syllabus/i }).click();
+      await expect(
+        page.getByText('Radial Conduction & Critical Radius of Insulation'),
+      ).toBeVisible();
 
       await page.goto('/#/validation');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(39 \/ 39 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(48 \/ 48 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

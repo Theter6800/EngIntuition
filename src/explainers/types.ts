@@ -12,6 +12,7 @@ export type SubjectId =
   | 'rocket-propulsion'
   | 'orbital-mechanics'
   | 'thermodynamics'
+  | 'heat-transfer'
   | 'robotics-systems';
 
 export type ExplainerStatus = 'live' | 'planned';
@@ -37,6 +38,7 @@ export interface ExplainerMeta {
   status: ExplainerStatus;
   plannedPhase: number;
   difficulty: DifficultyLevel;
+  gateMe?: boolean;
   keyEquations: string[];
   tags: string[];
   component?: LazyExoticComponent<ComponentType>;

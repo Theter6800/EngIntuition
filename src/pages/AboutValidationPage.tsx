@@ -76,6 +76,12 @@ const BENCHMARKS = [
     invariants:
       'Closed-loop 2-link IK, det(J) = L₁L₂ sin(θ₂) singularities, optimal Kalman covariance contraction, and C² quintic minimum-jerk optimality.',
   },
+  {
+    domain: 'Heat Transfer & GATE Thermal/Fluid Machines',
+    sources: 'F. P. Incropera & D. P. DeWitt; P. K. Nag; C. P. Arora; S. M. Yahya',
+    invariants:
+      'Critical radius r_c = k/h (cyl) & 2k/h (sph), tanh(mL)/mL fin efficiency, counterflow ε-NTU = UA·LMTD, 1/(N+1) radiation shields, Rankine BWR < 2%, and Euler head u₂V_w2/g.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -276,6 +282,51 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/robotics/trajectoryPlanning.ts',
     domainRange: 'Δq ∈ [0.5, 10] m, v_max & a_max bounds',
     invariant: 'Exact C² quintic endpoint smoothness & limit compliance',
+  },
+  'conduction-critical-radius': {
+    kernel: 'src/physics/heatTransfer/conduction.ts',
+    domainRange: 'Cylinder & sphere, r₁ ∈ [2, 35] mm, k/h sweep',
+    invariant: 'Exact r_c = k/h (cyl) & 2k/h (sph) peak heat rate',
+  },
+  'fins-lumped-transient': {
+    kernel: 'src/physics/heatTransfer/finsAndLumped.ts',
+    domainRange: 'Insulated/convective/infinite tip, L ∈ [15, 180] mm',
+    invariant: 'tanh(mL)/mL fin efficiency & Bi ≤ 0.1 lumped threshold',
+  },
+  'heat-exchangers-lmtd-ntu': {
+    kernel: 'src/physics/heatTransfer/heatExchangers.ts',
+    domainRange: 'Counterflow & parallel, UA ∈ [400, 6000] W/K',
+    invariant: 'Q̇ = ε C_min ΔT_max = UA·LMTD exact identity',
+  },
+  'radiation-shields-view-factor': {
+    kernel: 'src/physics/heatTransfer/radiation.ts',
+    domainRange: 'N ∈ [0, 6] shields, ε ∈ [0.05, 1.0]',
+    invariant: 'Exact 1/(N+1) equal-ε attenuation & Wien λ_max',
+  },
+  'otto-diesel-dual-comparison': {
+    kernel: 'src/physics/thermo/ottoDieselDual.ts',
+    domainRange: 'r_v ∈ [6, 18], Same r_v vs. Same P_max constraints',
+    invariant: 'Efficiency ranking reversal under GATE constraints',
+  },
+  'rankine-vapor-power-cycle': {
+    kernel: 'src/physics/thermo/rankineVcr.ts',
+    domainRange: 'P_boiler ∈ [1, 16] MPa, P_cond ∈ [5, 60] kPa',
+    invariant: 'Steam dome interpolation, BWR < 2%, & dryness x₄',
+  },
+  'vcr-ph-psychrometrics': {
+    kernel: 'src/physics/thermo/rankineVcr.ts',
+    domainRange: 'T_evap ∈ [−25, 10] °C, subcooling & RH ∈ [20, 95]%',
+    invariant: 'Isenthalpic throttle h₄ = h₃ & dew-point saturation',
+  },
+  'hydrostatics-metacentric-stability': {
+    kernel: 'src/physics/fluids/hydrostaticsAndMachines.ts',
+    domainRange: 'Inclined gates θ ∈ [25°, 90°] & floating barge GM',
+    invariant: 'y_cp > ȳ & GM = KB + B²/(12d) − KG stability criterion',
+  },
+  'turbomachinery-velocity-triangles': {
+    kernel: 'src/physics/fluids/hydrostaticsAndMachines.ts',
+    domainRange: 'β₂ ∈ [20°, 140°] backward/radial/forward vanes',
+    invariant: 'Euler H_e = u₂V_w2/g & degree of reaction R',
   },
 };
 
