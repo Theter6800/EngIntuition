@@ -420,6 +420,21 @@ const VERIFICATION_MATRIX: Record<
     domainRange: 'D, C_o, C_h & Poisson λ/μ < 1 M/M/1 queue',
     invariant: 'Q* = √(2DC₀/C_h) cost equality & L_q = ρ²/(1−ρ)',
   },
+  'vector-calculus-fields': {
+    kernel: 'src/physics/math/gateMath.ts',
+    domainRange: 'Radial, solid spin, free vortex & affine 2D fields',
+    invariant: 'Gauss flux, Stokes curl_z & punctured vortex 2πk residue',
+  },
+  'numerical-methods-gate': {
+    kernel: 'src/physics/math/gateMath.ts',
+    domainRange: 'x₀ ∈ [−1.8, 2.8], even N ∈ [2, 16] quadrature panels',
+    invariant: 'Quadratic NR convergence & 0-error cubic Simpson 1/3',
+  },
+  'probability-distributions': {
+    kernel: 'src/physics/math/gateMath.ts',
+    domainRange: 'Normal N(μ, σ²), Poisson(λ), Binomial(n, p)',
+    invariant: 'Normal symmetric CDF, Poisson μ = σ², & Binomial moments',
+  },
 };
 
 export function AboutValidationPage() {

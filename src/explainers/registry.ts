@@ -321,6 +321,21 @@ const EoqQueueingExplainer = lazy(() =>
     default: m.EoqQueueingExplainer,
   })),
 );
+const VectorCalculusExplainer = lazy(() =>
+  import('./math/VectorCalculusExplainer').then((m) => ({
+    default: m.VectorCalculusExplainer,
+  })),
+);
+const NumericalMethodsExplainer = lazy(() =>
+  import('./math/NumericalMethodsExplainer').then((m) => ({
+    default: m.NumericalMethodsExplainer,
+  })),
+);
+const ProbabilityDistributionsExplainer = lazy(() =>
+  import('./math/ProbabilityDistributionsExplainer').then((m) => ({
+    default: m.ProbabilityDistributionsExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -549,6 +564,9 @@ const GATE_ME_SLUGS = new Set([
   'graphical-simplex-lp',
   'pert-cpm-critical-path',
   'eoq-inventory-queueing',
+  'vector-calculus-fields',
+  'numerical-methods-gate',
+  'probability-distributions',
 ]);
 
 const EXPLAINERS_RAW: ExplainerMeta[] = [
@@ -1491,6 +1509,54 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['Q^* = \\sqrt{\\frac{2DC_o}{C_h}}', 'L_q = \\frac{\\rho^2}{1 - \\rho}'],
     tags: ['EOQ', 'inventory', 'M/M/1 queue', 'Little law', 'GATE ME'],
     component: EoqQueueingExplainer,
+  },
+  {
+    slug: 'vector-calculus-fields',
+    subjectId: 'engineering-math',
+    title: 'Vector Calculus: Divergence, Curl & Stokes/Gauss Theorems',
+    tagline:
+      'Verify Gauss outward flux, Stokes circulation, and punctured-plane free-vortex circulation traps live.',
+    status: 'live',
+    plannedPhase: 19,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\oint_C \\mathbf{F}\\cdot\\hat{\\mathbf{n}}\\,ds = \\iint_D (\\nabla\\cdot\\mathbf{F})\\,dA',
+      '\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D (\\nabla\\times\\mathbf{F})_z\\,dA',
+    ],
+    tags: ['vector calculus', 'divergence', 'curl', 'Stokes', 'Gauss', 'GATE ME'],
+    component: VectorCalculusExplainer,
+  },
+  {
+    slug: 'numerical-methods-gate',
+    subjectId: 'engineering-math',
+    title: 'Numerical Methods: Newton–Raphson & Simpson’s 1/3 Rule',
+    tagline:
+      'Track quadratic tangent root finding (and flat-slope divergence traps) plus exact cubic Simpson integration.',
+    status: 'live',
+    plannedPhase: 19,
+    difficulty: 'foundational',
+    keyEquations: [
+      "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
+      '\\int_{x_0}^{x_2} f(x)\\,dx \\approx \\frac{h}{3}(y_0 + 4y_1 + y_2)',
+    ],
+    tags: ['Newton-Raphson', 'Simpson rule', 'trapezoidal', 'GATE ME'],
+    component: NumericalMethodsExplainer,
+  },
+  {
+    slug: 'probability-distributions',
+    subjectId: 'engineering-math',
+    title: 'Probability Distributions: Normal, Poisson & Binomial',
+    tagline:
+      'Explore Gaussian Z-tails, Binomial trial probabilities, and Poisson rare-event μ = σ² identities.',
+    status: 'live',
+    plannedPhase: 19,
+    difficulty: 'foundational',
+    keyEquations: [
+      'Z = \\frac{X - \\mu}{\\sigma}',
+      'P_{\\text{Poisson}}(k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}',
+    ],
+    tags: ['Normal distribution', 'Poisson', 'Binomial', 'Z-score', 'GATE ME'],
+    component: ProbabilityDistributionsExplainer,
   },
 ];
 

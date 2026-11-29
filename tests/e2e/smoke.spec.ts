@@ -65,6 +65,9 @@ const ALL_EXPLAINER_SLUGS = [
   'graphical-simplex-lp',
   'pert-cpm-critical-path',
   'eoq-inventory-queueing',
+  'vector-calculus-fields',
+  'numerical-methods-gate',
+  'probability-distributions',
 ];
 
 for (const viewport of [
@@ -109,7 +112,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(64 \/ 64 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(67 \/ 67 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
@@ -118,6 +121,7 @@ for (const viewport of [
     test('all 15 MVP explainers render active visualizations with zero console errors', async ({
       page,
     }) => {
+      test.setTimeout(90_000);
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(err.message));
       page.on('console', (msg) => {
