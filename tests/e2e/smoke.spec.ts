@@ -49,6 +49,8 @@ const ALL_EXPLAINER_SLUGS = [
   'rankine-vapor-power-cycle',
   'vcr-ph-psychrometrics',
   'air-compressors-atd',
+  'brayton-cycle-modifications',
+  'rankine-cycle-modifications',
   'hydrostatics-metacentric-stability',
   'turbomachinery-velocity-triangles',
   'friction-belt-wedge',
@@ -115,7 +117,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(70 \/ 70 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(72 \/ 72 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

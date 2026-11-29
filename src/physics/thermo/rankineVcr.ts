@@ -1,4 +1,4 @@
-interface SteamRow {
+export interface SteamRow {
   pKpa: number;
   tSatC: number;
   hf: number;
@@ -8,7 +8,7 @@ interface SteamRow {
   vf: number;
 }
 
-const STEAM_TABLE: readonly SteamRow[] = [
+export const STEAM_TABLE: readonly SteamRow[] = [
   { pKpa: 5, tSatC: 32.87, hf: 137.75, hg: 2560.7, sf: 0.4762, sg: 8.3938, vf: 0.001005 },
   { pKpa: 10, tSatC: 45.81, hf: 191.81, hg: 2583.9, sf: 0.6492, sg: 8.1488, vf: 0.00101 },
   { pKpa: 20, tSatC: 60.06, hf: 251.42, hg: 2608.9, sf: 0.832, sg: 7.9073, vf: 0.001017 },
@@ -23,7 +23,7 @@ const STEAM_TABLE: readonly SteamRow[] = [
   { pKpa: 16000, tSatC: 347.36, hf: 1649.9, hg: 2582.0, sf: 3.7461, sg: 5.2463, vf: 0.00171 },
 ];
 
-function interpSteam(pKpa: number): SteamRow {
+export function interpSteam(pKpa: number): SteamRow {
   const clamped = Math.max(5, Math.min(16000, pKpa));
   for (let i = 0; i < STEAM_TABLE.length - 1; i++) {
     const a = STEAM_TABLE[i];

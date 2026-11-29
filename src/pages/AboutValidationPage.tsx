@@ -341,6 +341,16 @@ const VERIFICATION_MATRIX: Record<
     invariant:
       'η_v drops with c while specific work w (kJ/kg) is invariant; Pi = √(P₁P₂); Roots > Vane > Poly',
   },
+  'brayton-cycle-modifications': {
+    kernel: 'src/physics/thermo/cycleModifications.ts',
+    domainRange: 'r_p ∈ [2, 24], T_max ∈ [900, 1800] K, ε_reg ∈ [0.5, 1.0]',
+    invariant: 'Regen crossover T₂ = T₄ inversion; reheat/IC alone ↓ η vs ICRR dominance',
+  },
+  'rankine-cycle-modifications': {
+    kernel: 'src/physics/thermo/cycleModifications.ts',
+    domainRange: 'P_boiler ∈ [2, 16] MPa, P_int ∈ [0.2, 8] MPa, T_max ∈ [360, 650] °C',
+    invariant: 'Reheat ↑ x_exit & w_net; OFWH ↑ T_mean & η_th while w_net/kg boiler drops',
+  },
   'hydrostatics-metacentric-stability': {
     kernel: 'src/physics/fluids/hydrostaticsAndMachines.ts',
     domainRange: 'Inclined gates θ ∈ [25°, 90°] & floating barge GM',

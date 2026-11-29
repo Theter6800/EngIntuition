@@ -241,6 +241,16 @@ const CompressorsAtdExplainer = lazy(() =>
     default: m.CompressorsAtdExplainer,
   })),
 );
+const BraytonModificationsExplainer = lazy(() =>
+  import('./thermo/BraytonModificationsExplainer').then((m) => ({
+    default: m.BraytonModificationsExplainer,
+  })),
+);
+const RankineModificationsExplainer = lazy(() =>
+  import('./thermo/RankineModificationsExplainer').then((m) => ({
+    default: m.RankineModificationsExplainer,
+  })),
+);
 const HydrostaticsBuoyancyExplainer = lazy(() =>
   import('./fluids/HydrostaticsBuoyancyExplainer').then((m) => ({
     default: m.HydrostaticsBuoyancyExplainer,
@@ -560,6 +570,8 @@ const GATE_ME_SLUGS = new Set([
   'rankine-vapor-power-cycle',
   'vcr-ph-psychrometrics',
   'air-compressors-atd',
+  'brayton-cycle-modifications',
+  'rankine-cycle-modifications',
   'conduction-critical-radius',
   'fins-lumped-transient',
   'heat-exchangers-lmtd-ntu',
@@ -1311,6 +1323,38 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
       'GATE ME',
     ],
     component: CompressorsAtdExplainer,
+  },
+  {
+    slug: 'brayton-cycle-modifications',
+    subjectId: 'thermodynamics',
+    title: 'Brayton Cycle Modifications: Regeneration, Reheat & Intercooling',
+    tagline:
+      'Explore T₄ > T₂ regeneration crossover, why reheat/intercooling alone cuts simple η, and full ICRR approaching Carnot.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\eta_{\\text{regen}} = 1 - \\frac{T_1}{T_3}\\,r_p^{(\\gamma-1)/\\gamma}',
+      'r_{p,\\text{cross}} = (T_3/T_1)^{\\gamma / [2(\\gamma-1)]}',
+    ],
+    tags: ['Brayton', 'regeneration', 'reheat', 'intercooling', 'ICRR', 'GATE ME'],
+    component: BraytonModificationsExplainer,
+  },
+  {
+    slug: 'rankine-cycle-modifications',
+    subjectId: 'thermodynamics',
+    title: 'Rankine Steam Cycle Modifications: Reheat & Feedwater Regeneration',
+    tagline:
+      'Prevent LP blade moisture with intermediate reheat and raise mean heat-addition temperature with an Open Feedwater Heater.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'y = \\frac{h_{f,\\text{int}} - h_2}{h_{\\text{ext}} - h_2}',
+      '\\eta \\approx 1 - \\frac{T_{\\text{cond}}}{T_m}',
+    ],
+    tags: ['Rankine', 'reheat', 'regeneration', 'OFWH', 'dryness fraction', 'GATE ME'],
+    component: RankineModificationsExplainer,
   },
   {
     slug: 'hydrostatics-metacentric-stability',
