@@ -34,6 +34,9 @@ const ALL_EXPLAINER_SLUGS = [
   'flight-performance-drag',
   'flight-vn-envelope',
   'longitudinal-stability-modes',
+  'ideal-gas-cycles',
+  'second-law-exergy',
+  'heat-engine-carnot-cop',
 ];
 
 for (const viewport of [
@@ -73,7 +76,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(33 \/ 33 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(36 \/ 36 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

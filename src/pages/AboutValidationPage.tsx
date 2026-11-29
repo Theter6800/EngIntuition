@@ -64,6 +64,12 @@ const BENCHMARKS = [
     invariants:
       'D₀ = D_i crossover at V_(L/D)max, 3^(−1/4) minimum-power scaling, V* = V_s√n_max corner velocity, cos(φ) = 1/n, and Lanchester phugoid period.',
   },
+  {
+    domain: 'Thermodynamics',
+    sources: 'Yunus A. Çengel & Michael A. Boles, Thermodynamics; Adrian Bejan',
+    invariants:
+      'Exact Carnot/Otto/Brayton thermal efficiencies, Gouy–Stodola Ẋ_dest = T₀ Ṡ_gen balance, Curzon–Ahlborn √(T_H T₀) peak, and COP_HP = COP_R + 1.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -234,6 +240,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/flight/longitudinalDynamics.ts',
     domainRange: 'x_cg, x_np ∈ [0.14, 0.46], U₀ ∈ [40, 200] m/s',
     invariant: 'SM = (x_np − x_cg)/c̄ & Lanchester T_ph = 2πU₀/(√2 g)',
+  },
+  'ideal-gas-cycles': {
+    kernel: 'src/physics/thermo/gasCycles.ts',
+    domainRange: 'r ∈ [4, 24], T_max ∈ [900, 2200] K, γ ∈ [1.25, 1.66]',
+    invariant: 'Exact Carnot, Otto 1−r_v^(1−γ), & Brayton η identities',
+  },
+  'second-law-exergy': {
+    kernel: 'src/physics/thermo/entropyExergy.ts',
+    domainRange: 'T_H ∈ [600, 1800] K, ΔT_gap ∈ [25, 900] K',
+    invariant: 'Gouy–Stodola Ẋ_dest = T₀ Ṡ_gen & T_w* = √(T_H T₀)',
+  },
+  'heat-engine-carnot-cop': {
+    kernel: 'src/physics/thermo/refrigerationHeatPump.ts',
+    domainRange: 'T_C ∈ [−28, 18] °C, T_H ∈ [14, 58] °C',
+    invariant: 'First-Law Q̇_H = Q̇_L + Ẇ_in & COP_HP = COP_R + 1',
   },
 };
 

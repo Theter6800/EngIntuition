@@ -166,6 +166,21 @@ const LongitudinalStabilityExplainer = lazy(() =>
     default: m.LongitudinalStabilityExplainer,
   })),
 );
+const GasPowerCyclesExplainer = lazy(() =>
+  import('./thermo/GasPowerCyclesExplainer').then((m) => ({
+    default: m.GasPowerCyclesExplainer,
+  })),
+);
+const EntropyExergyExplainer = lazy(() =>
+  import('./thermo/EntropyExergyExplainer').then((m) => ({
+    default: m.EntropyExergyExplainer,
+  })),
+);
+const HeatPumpRefrigerationExplainer = lazy(() =>
+  import('./thermo/HeatPumpRefrigerationExplainer').then((m) => ({
+    default: m.HeatPumpRefrigerationExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -276,7 +291,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Carnot, Brayton & Rankine cycles, entropy generation, T-s diagrams, and exergy destruction.',
     accentColorVar: 'var(--phys-shock)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'robotics-systems',
@@ -786,6 +801,54 @@ export const EXPLAINERS: ExplainerMeta[] = [
     ],
     tags: ['static margin', 'neutral point', 'phugoid', 'short period'],
     component: LongitudinalStabilityExplainer,
+  },
+  {
+    slug: 'ideal-gas-cycles',
+    subjectId: 'thermodynamics',
+    title: 'Ideal Gas Power Cycles: Carnot, Otto & Brayton',
+    tagline:
+      'Compare P–v work loops with T–s thermodynamic quality—and watch how turbomachinery losses shrink net work.',
+    status: 'live',
+    plannedPhase: 13,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\eta_{\\text{Carnot}} = 1 - \\frac{T_{\\min}}{T_{\\max}}',
+      '\\eta_{\\text{Brayton}} = 1 - r_p^{-(\\gamma-1)/\\gamma}',
+    ],
+    tags: ['Carnot', 'Otto', 'Brayton', 'T-s diagram'],
+    component: GasPowerCyclesExplainer,
+  },
+  {
+    slug: 'second-law-exergy',
+    subjectId: 'thermodynamics',
+    title: 'Entropy Generation, Exergy Destruction & Finite-Time Power',
+    tagline:
+      'See why heat transfer across ΔT destroys work potential Ẋ_dest = T₀ Ṡ_gen—and peaks at Curzon–Ahlborn power.',
+    status: 'live',
+    plannedPhase: 13,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\dot{X}_{\\text{dest}} = T_0\\dot{S}_{\\text{gen}}',
+      '\\eta_{\\text{CA}} = 1 - \\sqrt{\\frac{T_0}{T_H}}',
+    ],
+    tags: ['entropy generation', 'exergy', 'Gouy-Stodola', 'Curzon-Ahlborn'],
+    component: EntropyExergyExplainer,
+  },
+  {
+    slug: 'heat-engine-carnot-cop',
+    subjectId: 'thermodynamics',
+    title: 'Heat Pumps, Refrigerators & Carnot COP Limits',
+    tagline:
+      'Pump heat uphill with work Ẇ_in: see why COP_HP = COP_R + 1 beats space heaters and drops in freezing winters.',
+    status: 'live',
+    plannedPhase: 13,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\text{COP}_{\\text{HP,Carnot}} = \\frac{T_H}{T_H - T_C}',
+      '\\dot{Q}_H = \\dot{Q}_L + \\dot{W}_{\\text{in}}',
+    ],
+    tags: ['heat pump', 'refrigerator', 'COP', 'Carnot limit'],
+    component: HeatPumpRefrigerationExplainer,
   },
 ];
 
