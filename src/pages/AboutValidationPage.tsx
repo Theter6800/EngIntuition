@@ -335,6 +335,12 @@ const VERIFICATION_MATRIX: Record<
     domainRange: 'T_evap ∈ [−25, 10] °C, subcooling & RH ∈ [20, 95]%',
     invariant: 'Isenthalpic throttle h₄ = h₃ & dew-point saturation',
   },
+  'air-compressors-atd': {
+    kernel: 'src/physics/thermo/compressors.ts',
+    domainRange: 'r_p ∈ [1.5, 12], c ∈ [0, 15]%, n ∈ [1.0, 1.4], 5 compressor types',
+    invariant:
+      'η_v drops with c while specific work w (kJ/kg) is invariant; Pi = √(P₁P₂); Roots > Vane > Poly',
+  },
   'hydrostatics-metacentric-stability': {
     kernel: 'src/physics/fluids/hydrostaticsAndMachines.ts',
     domainRange: 'Inclined gates θ ∈ [25°, 90°] & floating barge GM',

@@ -236,6 +236,11 @@ const VcrPsychrometricsExplainer = lazy(() =>
     default: m.VcrPsychrometricsExplainer,
   })),
 );
+const CompressorsAtdExplainer = lazy(() =>
+  import('./thermo/CompressorsAtdExplainer').then((m) => ({
+    default: m.CompressorsAtdExplainer,
+  })),
+);
 const HydrostaticsBuoyancyExplainer = lazy(() =>
   import('./fluids/HydrostaticsBuoyancyExplainer').then((m) => ({
     default: m.HydrostaticsBuoyancyExplainer,
@@ -554,6 +559,7 @@ const GATE_ME_SLUGS = new Set([
   'otto-diesel-dual-comparison',
   'rankine-vapor-power-cycle',
   'vcr-ph-psychrometrics',
+  'air-compressors-atd',
   'conduction-critical-radius',
   'fins-lumped-transient',
   'heat-exchangers-lmtd-ntu',
@@ -1281,6 +1287,30 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['h_4 = h_3', '\\text{COP}_R = \\frac{h_1 - h_4}{h_2 - h_1}'],
     tags: ['VCR', 'refrigeration', 'psychrometrics', 'dew point', 'GATE ME'],
     component: VcrPsychrometricsExplainer,
+  },
+  {
+    slug: 'air-compressors-atd',
+    subjectId: 'thermodynamics',
+    title: 'ATD Air Compressors: Reciprocating, Intercooled, Roots, Vane & Dynamic',
+    tagline:
+      'Visualize clearance re-expansion η_v vs. specific work invariance, 2-stage intercooling, and Roots isochoric backflow.',
+    status: 'live',
+    plannedPhase: 15,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\eta_v = 1 + c - c\\left(\\frac{P_2}{P_1}\\right)^{1/n}',
+      'P_{i,\\text{opt}} = \\sqrt{P_1 P_2}',
+    ],
+    tags: [
+      'air compressor',
+      'ATD',
+      'clearance volume',
+      'volumetric efficiency',
+      'Roots blower',
+      'intercooling',
+      'GATE ME',
+    ],
+    component: CompressorsAtdExplainer,
   },
   {
     slug: 'hydrostatics-metacentric-stability',
