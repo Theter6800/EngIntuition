@@ -361,6 +361,11 @@ const VERIFICATION_MATRIX: Record<
     domainRange: 'β₂ ∈ [20°, 140°] backward/radial/forward vanes',
     invariant: 'Euler H_e = u₂V_w2/g & degree of reaction R',
   },
+  'pump-cavitation-npsh': {
+    kernel: 'src/physics/fluids/pumpCavitation.ts',
+    domainRange: 'P_tank ∈ [35, 180] kPa, z_s ∈ [−3.5, 8.5] m, T ∈ [10, 95] °C',
+    invariant: 'Onset at P_eye,abs ≤ Pv(T); NPSH_A ≥ NPSH_R & Thoma σ > σ_c',
+  },
   'friction-belt-wedge': {
     kernel: 'src/physics/mechanics/frictionAndDynamics.ts',
     domainRange: 'μ ∈ [0.05, 0.75], wrap θ ∈ [30°, 360°]',

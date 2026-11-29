@@ -53,6 +53,7 @@ const ALL_EXPLAINER_SLUGS = [
   'rankine-cycle-modifications',
   'hydrostatics-metacentric-stability',
   'turbomachinery-velocity-triangles',
+  'pump-cavitation-npsh',
   'friction-belt-wedge',
   'rolling-icr-impact',
   'grashof-four-bar',
@@ -117,7 +118,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(72 \/ 72 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(73 \/ 73 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

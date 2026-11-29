@@ -261,6 +261,11 @@ const TurbomachineryTrianglesExplainer = lazy(() =>
     default: m.TurbomachineryTrianglesExplainer,
   })),
 );
+const PumpCavitationExplainer = lazy(() =>
+  import('./fluids/PumpCavitationExplainer').then((m) => ({
+    default: m.PumpCavitationExplainer,
+  })),
+);
 const FrictionBeltExplainer = lazy(() =>
   import('./mechanics/FrictionBeltExplainer').then((m) => ({
     default: m.FrictionBeltExplainer,
@@ -560,6 +565,7 @@ const GATE_ME_SLUGS = new Set([
   'bernoulli-venturi-loss',
   'hydrostatics-metacentric-stability',
   'turbomachinery-velocity-triangles',
+  'pump-cavitation-npsh',
   'stagnation-temperature-pressure',
   'normal-shock-wave',
   'convergent-divergent-nozzle',
@@ -1384,6 +1390,22 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['H_e = \\frac{u_2 V_{w2}}{g}', 'R = 1 - \\frac{V_{w2}}{2u_2}'],
     tags: ['Euler equation', 'velocity triangle', 'centrifugal pump', 'GATE ME'],
     component: TurbomachineryTrianglesExplainer,
+  },
+  {
+    slug: 'pump-cavitation-npsh',
+    subjectId: 'fluid-mechanics',
+    title: 'Centrifugal Pump Cavitation, NPSH & Suction Pressure',
+    tagline:
+      'Watch local impeller-eye absolute pressure drop to vapour pressure Pv(T) as suction pressure falls or temperature rises.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\text{NPSH}_A = \\frac{P_{\\text{tank}} - P_v(T)}{\\rho g} - z_s - h_{f,s}',
+      'P_{\\text{eye,abs}} \\le P_v(T) \\implies \\text{Cavitation}',
+    ],
+    tags: ['cavitation', 'NPSH', 'centrifugal pump', 'vapour pressure', 'Thoma', 'GATE ME'],
+    component: PumpCavitationExplainer,
   },
   {
     slug: 'friction-belt-wedge',
