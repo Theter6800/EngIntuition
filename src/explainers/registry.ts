@@ -151,6 +151,21 @@ const LiftingLineExplainer = lazy(() =>
     default: m.LiftingLineExplainer,
   })),
 );
+const SteadyFlightExplainer = lazy(() =>
+  import('./flight/SteadyFlightExplainer').then((m) => ({
+    default: m.SteadyFlightExplainer,
+  })),
+);
+const VnEnvelopeExplainer = lazy(() =>
+  import('./flight/VnEnvelopeExplainer').then((m) => ({
+    default: m.VnEnvelopeExplainer,
+  })),
+);
+const LongitudinalStabilityExplainer = lazy(() =>
+  import('./flight/LongitudinalStabilityExplainer').then((m) => ({
+    default: m.LongitudinalStabilityExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -231,7 +246,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Longitudinal static stability, phugoid & short-period modes, V-n diagrams, and turn performance.',
     accentColorVar: 'var(--phys-expansion)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
   {
     id: 'rocket-propulsion',
@@ -726,6 +741,51 @@ export const EXPLAINERS: ExplainerMeta[] = [
     keyEquations: ['C_{D,i} = \\frac{C_L^2}{\\pi e\\,AR}', 'e = \\frac{1}{1 + \\delta}'],
     tags: ['lifting line', 'Prandtl', 'induced drag', 'Oswald efficiency'],
     component: LiftingLineExplainer,
+  },
+  {
+    slug: 'flight-performance-drag',
+    subjectId: 'flight-mechanics',
+    title: 'Steady Level Flight, Drag Polar & Power Curve',
+    tagline:
+      'Split total drag into parasite and induced buckets to find V_(L/D)max, V_Pmin, and the speed-unstable backside.',
+    status: 'live',
+    plannedPhase: 12,
+    difficulty: 'foundational',
+    keyEquations: [
+      'T_R = \\frac{1}{2}\\rho V^2 S C_{D,0} + \\frac{2W^2}{\\rho V^2 S \\pi e AR}',
+      '\\text{ROC} = \\frac{(T_A - T_R)V}{W}',
+    ],
+    tags: ['thrust required', 'power curve', 'L/D max', 'rate of climb'],
+    component: SteadyFlightExplainer,
+  },
+  {
+    slug: 'flight-vn-envelope',
+    subjectId: 'flight-mechanics',
+    title: 'Structural V–n Flight Envelope & Corner Speed',
+    tagline:
+      'Balance CL,max stall curves against structural load limits n_max and gusts—and locate maximum-turn Corner Speed V*.',
+    status: 'live',
+    plannedPhase: 12,
+    difficulty: 'intermediate',
+    keyEquations: ['V^* = V_{s,1g}\\sqrt{n_{\\max}}', '\\cos\\phi = \\frac{1}{n}'],
+    tags: ['V-n diagram', 'corner velocity', 'gust envelope', 'coordinated turn'],
+    component: VnEnvelopeExplainer,
+  },
+  {
+    slug: 'longitudinal-stability-modes',
+    subjectId: 'flight-mechanics',
+    title: 'Longitudinal Static Margin, Short-Period & Phugoid Modes',
+    tagline:
+      'Move CG past the Neutral Point and watch fast AoA short-period modes, slow phugoid waves, or aft-CG pitch divergence.',
+    status: 'live',
+    plannedPhase: 12,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\text{SM} = \\frac{x_{np} - x_{cg}}{\\bar{c}}',
+      'T_{\\text{ph}} \\approx \\frac{2\\pi U_0}{\\sqrt{2}\\,g}',
+    ],
+    tags: ['static margin', 'neutral point', 'phugoid', 'short period'],
+    component: LongitudinalStabilityExplainer,
   },
 ];
 

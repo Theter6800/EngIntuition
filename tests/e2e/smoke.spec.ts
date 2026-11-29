@@ -31,6 +31,9 @@ const ALL_EXPLAINER_SLUGS = [
   'thin-airfoil-theory',
   'circulation-kutta-lift',
   'finite-wing-lifting-line',
+  'flight-performance-drag',
+  'flight-vn-envelope',
+  'longitudinal-stability-modes',
 ];
 
 for (const viewport of [
@@ -70,7 +73,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(30 \/ 30 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(33 \/ 33 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

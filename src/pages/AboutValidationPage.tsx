@@ -57,6 +57,13 @@ const BENCHMARKS = [
     invariants:
       'Thin-airfoil 2π slope & NACA 2412 α_L=0, Kutta–Joukowsky L′ = ρV∞Γ & TE condition, and Prandtl elliptic e = 1.000 & induced drag scaling.',
   },
+  {
+    domain: 'Flight Mechanics',
+    sources:
+      'John D. Anderson Jr., Aircraft Performance and Design; Robert C. Nelson, Flight Stability',
+    invariants:
+      'D₀ = D_i crossover at V_(L/D)max, 3^(−1/4) minimum-power scaling, V* = V_s√n_max corner velocity, cos(φ) = 1/n, and Lanchester phugoid period.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -212,6 +219,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/aerodynamics/liftingLine.ts',
     domainRange: 'AR ∈ [3.5, 18], λ ∈ [0.2, 1.0], washout',
     invariant: 'Elliptic Oswald e = 1.000 & 2π/(1 + 2/AR) lift slope',
+  },
+  'flight-performance-drag': {
+    kernel: 'src/physics/flight/steadyPerformance.ts',
+    domainRange: 'V ∈ [45, 230] m/s, h ∈ [0, 10.5] km',
+    invariant: 'D₀ = D_i at V_(L/D)max & 3^(−1/4) min-power scaling',
+  },
+  'flight-vn-envelope': {
+    kernel: 'src/physics/flight/vnEnvelope.ts',
+    domainRange: 'n ∈ [−3.5, 9.5] g, W/S ∈ [1000, 6000] N/m²',
+    invariant: 'V* = V_s√n_max corner speed & cos(φ) = 1/n turn bank',
+  },
+  'longitudinal-stability-modes': {
+    kernel: 'src/physics/flight/longitudinalDynamics.ts',
+    domainRange: 'x_cg, x_np ∈ [0.14, 0.46], U₀ ∈ [40, 200] m/s',
+    invariant: 'SM = (x_np − x_cg)/c̄ & Lanchester T_ph = 2πU₀/(√2 g)',
   },
 };
 
