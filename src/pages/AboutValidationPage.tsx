@@ -70,6 +70,12 @@ const BENCHMARKS = [
     invariants:
       'Exact Carnot/Otto/Brayton thermal efficiencies, Gouy–Stodola Ẋ_dest = T₀ Ṡ_gen balance, Curzon–Ahlborn √(T_H T₀) peak, and COP_HP = COP_R + 1.',
   },
+  {
+    domain: 'Robotics & Engineering Systems',
+    sources: 'Kevin M. Lynch & Frank C. Park, Modern Robotics; Dan Simon, Optimal State Estimation',
+    invariants:
+      'Closed-loop 2-link IK, det(J) = L₁L₂ sin(θ₂) singularities, optimal Kalman covariance contraction, and C² quintic minimum-jerk optimality.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -255,6 +261,21 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/thermo/refrigerationHeatPump.ts',
     domainRange: 'T_C ∈ [−28, 18] °C, T_H ∈ [14, 58] °C',
     invariant: 'First-Law Q̇_H = Q̇_L + Ẇ_in & COP_HP = COP_R + 1',
+  },
+  'planar-kinematics-jacobian': {
+    kernel: 'src/physics/robotics/planarKinematics.ts',
+    domainRange: 'L₁, L₂ ∈ [0.4, 1.5] m, Elbow Down/Up',
+    invariant: 'FK/IK closure & det(J) = L₁L₂ sin(θ₂) = 0 singularity',
+  },
+  'kalman-filter-fusion': {
+    kernel: 'src/physics/robotics/kalmanFilter.ts',
+    domainRange: 'Q ∈ [0.05, 12], σ_meas ∈ [0.3, 6] m, 60 steps',
+    invariant: '0 < K < 1, P contraction & RMS noise reduction > 25%',
+  },
+  'trajectory-planning-kinematics': {
+    kernel: 'src/physics/robotics/trajectoryPlanning.ts',
+    domainRange: 'Δq ∈ [0.5, 10] m, v_max & a_max bounds',
+    invariant: 'Exact C² quintic endpoint smoothness & limit compliance',
   },
 };
 

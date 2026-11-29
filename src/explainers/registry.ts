@@ -181,6 +181,21 @@ const HeatPumpRefrigerationExplainer = lazy(() =>
     default: m.HeatPumpRefrigerationExplainer,
   })),
 );
+const PlanarKinematicsExplainer = lazy(() =>
+  import('./robotics/PlanarKinematicsExplainer').then((m) => ({
+    default: m.PlanarKinematicsExplainer,
+  })),
+);
+const KalmanFilterExplainer = lazy(() =>
+  import('./robotics/KalmanFilterExplainer').then((m) => ({
+    default: m.KalmanFilterExplainer,
+  })),
+);
+const TrajectoryPlanningExplainer = lazy(() =>
+  import('./robotics/TrajectoryPlanningExplainer').then((m) => ({
+    default: m.TrajectoryPlanningExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -301,7 +316,7 @@ export const SUBJECTS: SubjectMeta[] = [
     description:
       'Forward/inverse kinematics, Jacobians, state estimation (Kalman filters), and trajectory planning.',
     accentColorVar: 'var(--phys-expansion)',
-    hasMvpExplainers: false,
+    hasMvpExplainers: true,
   },
 ];
 
@@ -849,6 +864,87 @@ export const EXPLAINERS: ExplainerMeta[] = [
     ],
     tags: ['heat pump', 'refrigerator', 'COP', 'Carnot limit'],
     component: HeatPumpRefrigerationExplainer,
+  },
+  {
+    slug: 'planar-kinematics-jacobian',
+    subjectId: 'robotics-systems',
+    title: '2-Link Kinematics, Jacobian & Manipulability Ellipse',
+    tagline:
+      'Solve dual-branch inverse kinematics and watch manipulability ellipses collapse into a line at θ₂ = 0° singularities.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'foundational',
+    keyEquations: [
+      '\\dot{\\mathbf{x}} = J(\\theta)\\dot{\\theta}',
+      '\\det J = L_1 L_2 \\sin\\theta_2',
+    ],
+    tags: ['inverse kinematics', 'Jacobian', 'singularity', 'manipulability'],
+    component: PlanarKinematicsExplainer,
+  },
+  {
+    slug: 'kalman-filter-fusion',
+    subjectId: 'robotics-systems',
+    title: 'Kalman Filter Sensor Fusion (Predict–Measure–Update)',
+    tagline:
+      'Balance process uncertainty Q against measurement variance R to watch optimal Kalman Gain K emerge recursively.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'intermediate',
+    keyEquations: ['K_k = P^- H^T (H P^- H^T + R)^{-1}', '\\hat{x} = x^- + K(z - H x^-)'],
+    tags: ['Kalman filter', 'sensor fusion', 'state estimation', 'covariance'],
+    component: KalmanFilterExplainer,
+  },
+  {
+    slug: 'trajectory-planning-kinematics',
+    subjectId: 'robotics-systems',
+    title: 'Robotic Trajectory Planning: Trapezoid vs. Minimum-Jerk',
+    tagline:
+      'Compare time-optimal infinite-jerk trapezoids against C² smooth minimum-jerk quintics and harmonic S-curves.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'intermediate',
+    keyEquations: ['s(\\tau) = 10\\tau^3 - 15\\tau^4 + 6\\tau^5'],
+    tags: ['trajectory planning', 'minimum jerk', 'trapezoidal profile', 'S-curve'],
+    component: TrajectoryPlanningExplainer,
+  },
+  {
+    slug: 'planar-kinematics-jacobian',
+    subjectId: 'robotics-systems',
+    title: '2-Link Kinematics, Jacobian & Manipulability Ellipse',
+    tagline:
+      'Solve dual-branch inverse kinematics and watch manipulability ellipses collapse into a line at θ₂ = 0° singularities.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'foundational',
+    keyEquations: ['\\dot{\\mathbf{x}} = J(\\theta)\\dot{\\theta}', '\\det J = L_1 L_2 \\sin\\theta_2'],
+    tags: ['inverse kinematics', 'Jacobian', 'singularity', 'manipulability'],
+    component: PlanarKinematicsExplainer,
+  },
+  {
+    slug: 'kalman-filter-fusion',
+    subjectId: 'robotics-systems',
+    title: 'Kalman Filter Sensor Fusion (Predict–Measure–Update)',
+    tagline:
+      'Balance process uncertainty Q against measurement variance R to watch optimal Kalman Gain K emerge recursively.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'intermediate',
+    keyEquations: ['K_k = P^- H^T (H P^- H^T + R)^{-1}', '\\hat{x} = x^- + K(z - H x^-)'],
+    tags: ['Kalman filter', 'sensor fusion', 'state estimation', 'covariance'],
+    component: KalmanFilterExplainer,
+  },
+  {
+    slug: 'trajectory-planning-kinematics',
+    subjectId: 'robotics-systems',
+    title: 'Robotic Trajectory Planning: Trapezoid vs. Minimum-Jerk',
+    tagline:
+      'Compare time-optimal infinite-jerk trapezoids against C² smooth minimum-jerk quintics and harmonic S-curves.',
+    status: 'live',
+    plannedPhase: 14,
+    difficulty: 'intermediate',
+    keyEquations: ['s(\\tau) = 10\\tau^3 - 15\\tau^4 + 6\\tau^5'],
+    tags: ['trajectory planning', 'minimum jerk', 'trapezoidal profile', 'S-curve'],
+    component: TrajectoryPlanningExplainer,
   },
 ];
 

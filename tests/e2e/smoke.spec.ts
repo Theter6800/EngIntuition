@@ -37,6 +37,9 @@ const ALL_EXPLAINER_SLUGS = [
   'ideal-gas-cycles',
   'second-law-exergy',
   'heat-engine-carnot-cop',
+  'planar-kinematics-jacobian',
+  'kalman-filter-fusion',
+  'trajectory-planning-kinematics',
 ];
 
 for (const viewport of [
@@ -76,7 +79,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(36 \/ 36 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(39 \/ 39 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
