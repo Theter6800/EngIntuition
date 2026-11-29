@@ -150,6 +150,11 @@ const VERIFICATION_MATRIX: Record<
     domainRange: 'ε ∈ [2, 120], h ∈ [0, 100] km',
     invariant: 'F = ṁVe + (Pe − Pa)Ae; peak CF at Pe = Pa',
   },
+  'multistage-rocket-staging': {
+    kernel: 'src/physics/propulsion/multistageRocket.ts',
+    domainRange: '1–3 stages, m₀ ∈ [50, 3000] t, ε ∈ [0.03, 0.22]',
+    invariant: 'Stage dry-mass drop, Δv_SSTO,max = Isp·g₀·ln(1/ε), interior f₁*',
+  },
   'second-order-system-response': {
     kernel: 'src/physics/controls/secondOrder.ts',
     domainRange: 'ζ ∈ [0, 2.0], ωn ∈ [0.5, 8.0] rad/s',

@@ -51,6 +51,11 @@ const RocketThrustExplainer = lazy(() =>
     default: m.RocketThrustExplainer,
   })),
 );
+const MultistageRocketExplainer = lazy(() =>
+  import('./propulsion/MultistageRocketExplainer').then((m) => ({
+    default: m.MultistageRocketExplainer,
+  })),
+);
 const OrbitalMechanicsExplainer = lazy(() =>
   import('./orbital/OrbitalMechanicsExplainer').then((m) => ({
     default: m.OrbitalMechanicsExplainer,
@@ -723,6 +728,22 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['F = \\dot{m}V_e + (P_e - P_a)A_e', 'I_{sp} = \\frac{F}{\\dot{m}g_0}'],
     tags: ['Isp', 'thrust coefficient', 'c-star', 'altitude compensation'],
     component: RocketThrustExplainer,
+  },
+  {
+    slug: 'multistage-rocket-staging',
+    subjectId: 'rocket-propulsion',
+    title: 'Multistage Rocket Staging & Tsiolkovsky Equation',
+    tagline:
+      'Shed empty booster casings mid-flight to compound mass ratios and break past SSTO orbital velocity limits.',
+    status: 'live',
+    plannedPhase: 4,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\Delta v_{\\text{total}} = \\sum_{k=1}^{N} I_{\\text{sp},k} g_0 \\ln\\left(\\frac{m_{0,k}}{m_{f,k}}\\right)',
+      '\\Delta v_{\\text{SSTO,max}} = I_{\\text{sp}} g_0 \\ln\\!\\left(\\frac{1}{\\varepsilon}\\right)',
+    ],
+    tags: ['Tsiolkovsky', 'staging', 'mass ratio', 'delta-v', 'SSTO', 'LEO'],
+    component: MultistageRocketExplainer,
   },
   {
     slug: 'second-order-system-response',

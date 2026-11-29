@@ -11,6 +11,7 @@ const ALL_EXPLAINER_SLUGS = [
   'area-mach-relationship',
   'convergent-divergent-nozzle',
   'rocket-thrust-specific-impulse',
+  'multistage-rocket-staging',
   'second-order-system-response',
   'pid-controller-behavior',
   'bode-plots-stability-margins',
@@ -112,7 +113,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(67 \/ 67 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(68 \/ 68 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);
