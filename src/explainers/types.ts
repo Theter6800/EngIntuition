@@ -2,7 +2,10 @@ import type { ComponentType, LazyExoticComponent } from 'react';
 
 export type SubjectId =
   | 'engineering-math'
+  | 'engineering-mechanics'
   | 'structural-mechanics'
+  | 'theory-of-machines'
+  | 'machine-design'
   | 'mechanical-vibrations'
   | 'fluid-mechanics'
   | 'aerodynamics'

@@ -241,6 +241,51 @@ const TurbomachineryTrianglesExplainer = lazy(() =>
     default: m.TurbomachineryTrianglesExplainer,
   })),
 );
+const FrictionBeltExplainer = lazy(() =>
+  import('./mechanics/FrictionBeltExplainer').then((m) => ({
+    default: m.FrictionBeltExplainer,
+  })),
+);
+const RollingImpactExplainer = lazy(() =>
+  import('./mechanics/RollingImpactExplainer').then((m) => ({
+    default: m.RollingImpactExplainer,
+  })),
+);
+const FourBarGrashofExplainer = lazy(() =>
+  import('./tom/FourBarGrashofExplainer').then((m) => ({
+    default: m.FourBarGrashofExplainer,
+  })),
+);
+const EpicyclicGearsExplainer = lazy(() =>
+  import('./tom/EpicyclicGearsExplainer').then((m) => ({
+    default: m.EpicyclicGearsExplainer,
+  })),
+);
+const FlywheelGyroExplainer = lazy(() =>
+  import('./tom/FlywheelGyroExplainer').then((m) => ({
+    default: m.FlywheelGyroExplainer,
+  })),
+);
+const TorsionVesselsExplainer = lazy(() =>
+  import('./structures/TorsionVesselsExplainer').then((m) => ({
+    default: m.TorsionVesselsExplainer,
+  })),
+);
+const YieldFailureTheoriesExplainer = lazy(() =>
+  import('./structures/YieldFailureTheoriesExplainer').then((m) => ({
+    default: m.YieldFailureTheoriesExplainer,
+  })),
+);
+const FatigueDesignExplainer = lazy(() =>
+  import('./machineDesign/FatigueDesignExplainer').then((m) => ({
+    default: m.FatigueDesignExplainer,
+  })),
+);
+const EccentricBoltsSpringsExplainer = lazy(() =>
+  import('./machineDesign/EccentricBoltsSpringsExplainer').then((m) => ({
+    default: m.EccentricBoltsSpringsExplainer,
+  })),
+);
 
 export const SUBJECTS: SubjectMeta[] = [
   {
@@ -259,8 +304,38 @@ export const SUBJECTS: SubjectMeta[] = [
     title: 'Structural Mechanics & Strength of Materials',
     shortTitle: 'Structures',
     description:
-      'Mohr’s circle, beam bending, torsion, buckling instabilities, and composite laminate stress intuition.',
+      'Mohr’s circle, beam bending, torsion, buckling instabilities, pressure vessels, and yield failure theories.',
     accentColorVar: 'var(--phys-shock)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'engineering-mechanics',
+    order: 14,
+    title: 'Engineering Mechanics',
+    shortTitle: 'Mechanics',
+    description:
+      'Capstan belt & block slip/tip friction, rolling without slipping, ICR kinematics, and restitution impacts.',
+    accentColorVar: 'var(--phys-signal)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'theory-of-machines',
+    order: 15,
+    title: 'Theory of Machines',
+    shortTitle: 'TOM / Mechanisms',
+    description:
+      'Grashof 4-bar linkages, epicyclic planetary gear trains, flywheel ΔE diagrams, and gyroscopic couples.',
+    accentColorVar: 'var(--phys-expansion)',
+    hasMvpExplainers: true,
+  },
+  {
+    id: 'machine-design',
+    order: 16,
+    title: 'Machine Design',
+    shortTitle: 'Machine Design',
+    description:
+      'Fatigue endurance design (Soderberg/Goodman/Gerber), eccentric bolted joints, and helical spring Wahl stress.',
+    accentColorVar: 'var(--phys-critical)',
     hasMvpExplainers: true,
   },
   {
@@ -403,6 +478,15 @@ const GATE_ME_SLUGS = new Set([
   'fins-lumped-transient',
   'heat-exchangers-lmtd-ntu',
   'radiation-shields-view-factor',
+  'friction-belt-wedge',
+  'rolling-icr-impact',
+  'grashof-four-bar',
+  'epicyclic-gear-trains',
+  'flywheel-gyroscope',
+  'torsion-pressure-vessels',
+  'failure-theories-yield',
+  'fatigue-soderberg-goodman',
+  'eccentric-bolts-springs',
 ]);
 
 const EXPLAINERS_RAW: ExplainerMeta[] = [
@@ -1119,6 +1203,138 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['H_e = \\frac{u_2 V_{w2}}{g}', 'R = 1 - \\frac{V_{w2}}{2u_2}'],
     tags: ['Euler equation', 'velocity triangle', 'centrifugal pump', 'GATE ME'],
     component: TurbomachineryTrianglesExplainer,
+  },
+  {
+    slug: 'friction-belt-wedge',
+    subjectId: 'engineering-mechanics',
+    title: 'Belt Capstan Friction & Block Slip-vs-Tipping Thresholds',
+    tagline:
+      'Amplify holding tension exponentially as e^(μθ) and compare sliding vs. corner tipping thresholds.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'foundational',
+    keyEquations: ['\\frac{T_1}{T_2} = e^{\\mu\\theta}', 'P_{\\text{tip}} = \\frac{W(b/2)}{h}'],
+    tags: ['belt friction', 'capstan', 'tipping', 'GATE ME'],
+    component: FrictionBeltExplainer,
+  },
+  {
+    slug: 'rolling-icr-impact',
+    subjectId: 'engineering-mechanics',
+    title: 'Rolling Without Slipping, ICR Velocity & Restitution Impact',
+    tagline:
+      'Compare sphere/cylinder/ring rolling races via g sinθ/(1+k), v_top = 2v_cm ICR velocity, and collision ΔKE.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'a = \\frac{g\\sin\\theta}{1 + I/(mR^2)}',
+      '\\Delta KE = \\frac{1}{2}\\mu_r(1-e^2)(v_1-v_2)^2',
+    ],
+    tags: ['rolling', 'ICR', 'restitution', 'impact', 'GATE ME'],
+    component: RollingImpactExplainer,
+  },
+  {
+    slug: 'grashof-four-bar',
+    subjectId: 'theory-of-machines',
+    title: 'Planar Four-Bar Linkage, Grashof Law & Transmission Angle',
+    tagline:
+      'Apply s + l ≤ p + q to classify Crank-Rockers vs. Double-Cranks and monitor dead-center transmission μ.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'foundational',
+    keyEquations: ['s + l \\le p + q'],
+    tags: ['Grashof', 'four-bar', 'transmission angle', 'GATE ME'],
+    component: FourBarGrashofExplainer,
+  },
+  {
+    slug: 'epicyclic-gear-trains',
+    subjectId: 'theory-of-machines',
+    title: 'Epicyclic Planetary Gear Trains & Involute Interference',
+    tagline:
+      'Use Willis tabular ratios across Sun, Carrier, and Ring inversions alongside Z_min non-undercut teeth.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'Z_r = Z_s + 2Z_p',
+      '\\frac{\\omega_r - \\omega_c}{\\omega_s - \\omega_c} = -\\frac{Z_s}{Z_r}',
+    ],
+    tags: ['epicyclic', 'planetary gears', 'interference', 'Willis', 'GATE ME'],
+    component: EpicyclicGearsExplainer,
+  },
+  {
+    slug: 'flywheel-gyroscope',
+    subjectId: 'theory-of-machines',
+    title: 'Flywheel Energy Fluctuation (ΔE) & Gyroscopic Couple',
+    tagline:
+      'Integrate turning-moment loops to size flywheel inertia I = ΔE/(ω² C_s) and gyroscopic reaction Iωω_p.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: ['\\Delta E = I\\omega^2 C_s', 'C = I_r\\omega\\omega_p'],
+    tags: ['flywheel', 'turning moment', 'gyroscope', 'GATE ME'],
+    component: FlywheelGyroExplainer,
+  },
+  {
+    slug: 'torsion-pressure-vessels',
+    subjectId: 'structural-mechanics',
+    title: 'Shaft Torsion, Equivalent Torque & Lamé Pressure Vessels',
+    tagline:
+      'Compare combined shaft T_e = √(M²+T²) with Lamé hoop/radial stresses across thick-walled cylinder bores.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'T_e = \\sqrt{M^2 + T^2}',
+      '\\sigma_{\\theta,\\text{in}} = P_i\\frac{r_o^2+r_i^2}{r_o^2-r_i^2}',
+    ],
+    tags: ['torsion', 'Lame cylinder', 'hoop stress', 'GATE ME'],
+    component: TorsionVesselsExplainer,
+  },
+  {
+    slug: 'failure-theories-yield',
+    subjectId: 'structural-mechanics',
+    title: 'Yield Failure Theories: Tresca Hexagon vs. von Mises Ellipse',
+    tagline:
+      'See why Tresca sits inside von Mises on (σ₁, σ₂) and why they diverge by 15.5% in pure shear.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\sigma_{\\text{vM}} = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2}',
+      'S_{sy,\\text{vM}} = S_y/\\sqrt{3}',
+    ],
+    tags: ['von Mises', 'Tresca', 'Rankine', 'yield criteria', 'GATE ME'],
+    component: YieldFailureTheoriesExplainer,
+  },
+  {
+    slug: 'fatigue-soderberg-goodman',
+    subjectId: 'machine-design',
+    title: 'Fluctuating-Load Fatigue: Soderberg, Goodman & Gerber Lines',
+    tagline:
+      'Compare Soderberg, Modified Goodman, and parabolic Gerber fatigue safety margins with notch factor K_f.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: ['\\frac{K_f\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_{ut}} = \\frac{1}{N}'],
+    tags: ['fatigue', 'Goodman', 'Soderberg', 'endurance limit', 'GATE ME'],
+    component: FatigueDesignExplainer,
+  },
+  {
+    slug: 'eccentric-bolts-springs',
+    subjectId: 'machine-design',
+    title: 'Eccentric Bolted Joints & Helical Spring Wahl Factor',
+    tagline:
+      'Combine primary + moment shear vectors to isolate the critical bolt and apply coil curvature Wahl K_W.',
+    status: 'live',
+    plannedPhase: 16,
+    difficulty: 'intermediate',
+    keyEquations: [
+      'F_{2,i} = \\frac{M r_i}{\\sum r_j^2}',
+      'K_W = \\frac{4C-1}{4C-4} + \\frac{0.615}{C}',
+    ],
+    tags: ['eccentric bolts', 'Wahl factor', 'helical spring', 'GATE ME'],
+    component: EccentricBoltsSpringsExplainer,
   },
 ];
 

@@ -49,6 +49,15 @@ const ALL_EXPLAINER_SLUGS = [
   'vcr-ph-psychrometrics',
   'hydrostatics-metacentric-stability',
   'turbomachinery-velocity-triangles',
+  'friction-belt-wedge',
+  'rolling-icr-impact',
+  'grashof-four-bar',
+  'epicyclic-gear-trains',
+  'flywheel-gyroscope',
+  'torsion-pressure-vessels',
+  'failure-theories-yield',
+  'fatigue-soderberg-goodman',
+  'eccentric-bolts-springs',
 ];
 
 for (const viewport of [
@@ -93,7 +102,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(48 \/ 48 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(57 \/ 57 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

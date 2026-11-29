@@ -82,6 +82,12 @@ const BENCHMARKS = [
     invariants:
       'Critical radius r_c = k/h (cyl) & 2k/h (sph), tanh(mL)/mL fin efficiency, counterflow ε-NTU = UA·LMTD, 1/(N+1) radiation shields, Rankine BWR < 2%, and Euler head u₂V_w2/g.',
   },
+  {
+    domain: 'GATE Mechanics, TOM, SOM & Machine Design',
+    sources: 'S. S. Rattan; V. B. Bhandari (Shigley); J. L. Meriam & L. G. Kraige',
+    invariants:
+      'Belt exp(μθ) & rolling a = g sinθ/(1+k), Grashof s+l ≤ p+q, Willis planetary speeds, ΔE = Iω²Cs, Lamé thick hoop profile, pure-shear √3 vs 2 yield ratio, and Soderberg/Goodman/Wahl margins.',
+  },
 ];
 
 const VERIFICATION_MATRIX: Record<
@@ -327,6 +333,51 @@ const VERIFICATION_MATRIX: Record<
     kernel: 'src/physics/fluids/hydrostaticsAndMachines.ts',
     domainRange: 'β₂ ∈ [20°, 140°] backward/radial/forward vanes',
     invariant: 'Euler H_e = u₂V_w2/g & degree of reaction R',
+  },
+  'friction-belt-wedge': {
+    kernel: 'src/physics/mechanics/frictionAndDynamics.ts',
+    domainRange: 'μ ∈ [0.05, 0.75], wrap θ ∈ [30°, 360°]',
+    invariant: 'Capstan T₁/T₂ = exp(μθ) & slip vs. tip threshold',
+  },
+  'rolling-icr-impact': {
+    kernel: 'src/physics/mechanics/frictionAndDynamics.ts',
+    domainRange: 'Sphere/Cylinder/Ring, θ ∈ [10°, 50°], e ∈ [0, 1]',
+    invariant: 'a = g sinθ/(1+k) rolling & restitution ΔKE loss',
+  },
+  'grashof-four-bar': {
+    kernel: 'src/physics/tom/linkagesGearsFlywheel.ts',
+    domainRange: '4 link lengths L₁–L₄, θ₂ ∈ [0°, 350°]',
+    invariant: 'Grashof s+l ≤ p+q & exact loop-closure μ(θ₂)',
+  },
+  'epicyclic-gear-trains': {
+    kernel: 'src/physics/tom/linkagesGearsFlywheel.ts',
+    domainRange: 'Ring/Carrier/Sun fixed, Z_s, Z_p, φ ∈ [14.5°, 25°]',
+    invariant: 'Z_r = Z_s + 2Z_p, Willis speeds, & non-undercut Z_min',
+  },
+  'flywheel-gyroscope': {
+    kernel: 'src/physics/tom/linkagesGearsFlywheel.ts',
+    domainRange: 'N ∈ [100, 1200] rpm, C_s ∈ [0.005, 0.08]',
+    invariant: 'Exact cumulative ΔE = Iω²C_s & gyro C = Iωω_p',
+  },
+  'torsion-pressure-vessels': {
+    kernel: 'src/physics/structures/torsionAndFailure.ts',
+    domainRange: 'd_i/d_o ∈ [0, 0.94], P_i ∈ [2, 50] MPa',
+    invariant: 'Equiv T_e = √(M²+T²) & Lamé σ_θ + σ_r invariance',
+  },
+  'failure-theories-yield': {
+    kernel: 'src/physics/structures/torsionAndFailure.ts',
+    domainRange: 'Principal σ₁, σ₂ ∈ [−280, 280] MPa',
+    invariant: 'Inscribed Tresca hexagon & pure shear √3 vs 2 ratio',
+  },
+  'fatigue-soderberg-goodman': {
+    kernel: 'src/physics/machineDesign/fatigueAndJoints.ts',
+    domainRange: 'σ_m ∈ [0, 350], σ_a ∈ [10, 250] MPa, K_f',
+    invariant: 'N_Soderberg < N_Goodman < N_Gerber consistency',
+  },
+  'eccentric-bolts-springs': {
+    kernel: 'src/physics/machineDesign/fatigueAndJoints.ts',
+    domainRange: 'e ∈ [0, 260] mm, spring index C ∈ [3.5, 12]',
+    invariant: 'Critical TR/BR bolt vector sum & Wahl factor K_W',
   },
 };
 
