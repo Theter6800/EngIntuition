@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { G0 } from '../core/constants';
-import { solveMultistageRocket } from '../propulsion/multistageRocket';
+import { solveMultistageMassTable, solveMultistageRocket } from '../propulsion/multistageRocket';
 
 describe('multistageRocket — Tsiolkovsky staging & mass-fraction physics', () => {
   it('strictly beats equivalent SSTO mass at identical m0, payload, and structural ratio epsilon', () => {
@@ -34,5 +34,29 @@ describe('multistageRocket — Tsiolkovsky staging & mass-fraction physics', () 
     expect(res.optimalStage1Share2Stage).toBeGreaterThan(0.5);
     expect(res.optimalStage1Share2Stage).toBeLessThan(0.9);
     expect(res.maxPossible2StageDeltaVKms).toBeGreaterThanOrEqual(res.totalDeltaVKms - 1e-6);
+  });
+
+  it('solves explicit component mass tables with non-uniform stage structural fractions', () => {
+    // Textbook 6,000 kg vehicle: S1 (3000p/1000s), S2 (1000p/500s), Payload 500 kg, ve = 3000 m/s
+    const tableRes = solveMultistageMassTable(
+      [
+        { propellantMassT: 3.0, structureMassT: 1.0, veMs: 3000 },
+        { propellantMassT: 1.0, structureMassT: 0.5, veMs: 3000 },
+      ],
+      0.5,
+    );
+
+    expect(tableRes.stages[0].initialMassAtIgnitionT).toBeCloseTo(6.0, 5);
+    expect(tableRes.stages[0].burnoutMassBeforeSepT).toBeCloseTo(3.0, 5);
+    expect(tableRes.stages[0].massRatio).toBeCloseTo(2.0, 5);
+    expect(tableRes.stages[0].stageStructuralRatioEps).toBeCloseTo(0.25, 5);
+
+    expect(tableRes.stages[1].initialMassAtIgnitionT).toBeCloseTo(2.0, 5);
+    expect(tableRes.stages[1].burnoutMassBeforeSepT).toBeCloseTo(1.0, 5);
+    expect(tableRes.stages[1].massRatio).toBeCloseTo(2.0, 5);
+    expect(tableRes.stages[1].stageStructuralRatioEps).toBeCloseTo(1 / 3, 5);
+
+    expect(tableRes.totalDeltaVKms).toBeCloseTo((3000 * Math.log(4)) / 1000, 5);
+    expect(tableRes.sstoDeltaVKms).toBeCloseTo((3000 * Math.log(3)) / 1000, 5);
   });
 });
