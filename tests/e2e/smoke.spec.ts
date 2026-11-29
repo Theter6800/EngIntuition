@@ -60,6 +60,7 @@ const ALL_EXPLAINER_SLUGS = [
   'fatigue-soderberg-goodman',
   'eccentric-bolts-springs',
   'fe-c-phase-diagram',
+  'steel-heat-treatment',
   'merchants-cutting-circle',
   'casting-forming-mechanics',
   'metrology-limits-fits',
@@ -113,7 +114,7 @@ for (const viewport of [
         'Mathematical & Physics Validation',
       );
       await expect(
-        page.getByRole('heading', { name: /MVP Verification Matrix \(68 \/ 68 Live\)/i }),
+        page.getByRole('heading', { name: /MVP Verification Matrix \(69 \/ 69 Live\)/i }),
       ).toBeVisible();
 
       expect(errors).toEqual([]);

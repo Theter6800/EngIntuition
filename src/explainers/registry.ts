@@ -296,6 +296,11 @@ const FeCarbonPhaseExplainer = lazy(() =>
     default: m.FeCarbonPhaseExplainer,
   })),
 );
+const HeatTreatmentExplainer = lazy(() =>
+  import('./manufacturing/HeatTreatmentExplainer').then((m) => ({
+    default: m.HeatTreatmentExplainer,
+  })),
+);
 const MerchantsCircleExplainer = lazy(() =>
   import('./manufacturing/MerchantsCircleExplainer').then((m) => ({
     default: m.MerchantsCircleExplainer,
@@ -563,6 +568,7 @@ const GATE_ME_SLUGS = new Set([
   'fatigue-soderberg-goodman',
   'eccentric-bolts-springs',
   'fe-c-phase-diagram',
+  'steel-heat-treatment',
   'merchants-cutting-circle',
   'casting-forming-mechanics',
   'metrology-limits-fits',
@@ -1449,6 +1455,31 @@ const EXPLAINERS_RAW: ExplainerMeta[] = [
     keyEquations: ['W_{\\text{pro-}\\alpha} = \\frac{0.76 - C_0}{0.76 - 0.022}'],
     tags: ['Fe-C phase diagram', 'Lever rule', 'pearlite', 'steel', 'GATE ME'],
     component: FeCarbonPhaseExplainer,
+  },
+  {
+    slug: 'steel-heat-treatment',
+    subjectId: 'manufacturing-materials',
+    title: 'Heat Treatment of Steels: Annealing, Normalising, Quenching & Tempering',
+    tagline:
+      'Compare furnace annealing, air normalising, oil/water quenching, and tempering across CCT curves, pearlite spacing, and strength.',
+    status: 'live',
+    plannedPhase: 17,
+    difficulty: 'intermediate',
+    keyEquations: [
+      '\\lambda \\propto \\frac{1}{\\Delta T}',
+      'M_s \\approx 539 - 423(\\%\\text{C})',
+    ],
+    tags: [
+      'heat treatment',
+      'annealing',
+      'normalising',
+      'martensite',
+      'tempering',
+      'CCT',
+      'pearlite',
+      'GATE ME',
+    ],
+    component: HeatTreatmentExplainer,
   },
   {
     slug: 'merchants-cutting-circle',

@@ -395,6 +395,11 @@ const VERIFICATION_MATRIX: Record<
     domainRange: 'C ∈ [0.05, 4.3] wt%, T ∈ [450, 1500] °C',
     invariant: 'Lever Rule sum = 100% & 0.76% eutectoid 100% pearlite',
   },
+  'steel-heat-treatment': {
+    kernel: 'src/physics/manufacturing/heatTreatment.ts',
+    domainRange: 'C ∈ [0.15, 1.30] wt%, 5 cooling regimes, T_temper ∈ [200, 650] °C',
+    invariant: 'Normalised finer pearlite & higher UTS than annealed; Acm vs A1 hyper rule',
+  },
   'merchants-cutting-circle': {
     kernel: 'src/physics/manufacturing/materialsAndCutting.ts',
     domainRange: 'α ∈ [−10°, 25°], β ∈ [15°, 40°], V ∈ [30, 180] m/min',
