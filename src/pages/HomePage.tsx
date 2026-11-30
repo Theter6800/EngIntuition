@@ -121,6 +121,17 @@ export function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
+                to="/quiz"
+                className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-slate-500/10"
+                style={{
+                  borderColor: 'var(--phys-signal)',
+                  backgroundColor: 'color-mix(in srgb, var(--phys-signal) 10%, transparent)',
+                  color: 'var(--phys-signal)',
+                }}
+              >
+                <span>GATE ME Quiz Hub</span>
+              </Link>
+              <Link
                 to="/validation"
                 className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-slate-500/10"
                 style={{

@@ -7,6 +7,7 @@ import { EXPLAINERS } from '@/explainers/registry';
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/catalog', label: 'Subjects & Visualizers' },
+  { to: '/quiz', label: 'GATE Quiz' },
   { to: '/validation', label: 'Math & Validation' },
 ];
 

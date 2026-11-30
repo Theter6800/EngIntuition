@@ -113,6 +113,14 @@ for (const viewport of [
         page.getByText('Radial Conduction & Critical Radius of Insulation'),
       ).toBeVisible();
 
+      await page.goto('/#/quiz');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(
+        'GATE Mechanical Engineering Quiz Hub',
+      );
+      await page.getByRole('button', { name: /Timed GATE Mock/i }).click();
+      await page.getByRole('button', { name: /Start Timed Mock Test/i }).click();
+      await expect(page.getByText(/QUESTION PALETTE/i)).toBeVisible();
+
       await page.goto('/#/validation');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
         'Mathematical & Physics Validation',
